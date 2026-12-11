@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diego Andrés Afanador · Backend Java e IA aplicada</title>
+<meta name="description" content="Backend Java y soluciones de IA aplicada. Llevo la IA de la prueba de concepto a producción, con trazas, costes y evaluación.">
+<meta name="author" content="Diego Andrés Afanador">
+<meta name="theme-color" content="#1f3bff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Diego Andrés Afanador · Backend Java e IA aplicada">
+<meta property="og:description" content="Backend Java y soluciones de IA aplicada. Llevo la IA de la prueba de concepto a producción, con trazas, costes y evaluación.">
+<meta property="og:image" content="https://portfolio.daaf-lab.link/og.png">
+<meta property="og:url" content="https://portfolio.daaf-lab.link/">
+<link rel="canonical" href="https://portfolio.daaf-lab.link/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE  carta de presentación de un ingeniero: segura, precisa, con un punto de oficio
+   IDEA   el cuaderno de diseño de un sistema de IA: portada con el sistema funcionando, luego el método y los casos
+   PICTURE en la portada, una petición atravesando un sistema de IA (agente, herramientas, modelo, juez) con su traza
+   COLOUR azul ultramar #1f3bff en campos a sangre, blanco, tinta casi negra y lima #d6ff3d como señal; de noche tinta #0e0f13
+   TYPE   Instrument Serif para titulares grandes + Geist para texto + Geist Mono para etiquetas técnicas
+   LAYOUT portada azul con titular y pipeline a todo lo ancho; secciones blancas a dos columnas; proyectos en mosaico; contacto en campo azul final */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f13);--ink:light-dark(#0d0e12,#eceef3);--soft:light-dark(#5a606b,#9aa1ad);--line:light-dark(#e4e6ea,#262932);--card:light-dark(#f5f6f8,#15171d);--blue:#1f3bff;--blueink:light-dark(#1f3bff,#8f9dff);--lime:#d6ff3d;--deep:#14229c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1.02;text-wrap:balance;margin:0}
+h2{font-size:clamp(36px,4.6vw,60px)}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+section{padding:clamp(56px,8vw,112px) 0}
+
+/* portada */
+.hero{background:var(--blue);color:#fff;padding:0 0 clamp(36px,5vw,64px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-12%;animation:drift 22s ease-in-out infinite alternate;background:radial-gradient(60% 50% at 85% 0,rgba(255,255,255,.14),transparent 70%),radial-gradient(50% 60% at 0 100%,rgba(10,20,140,.5),transparent 70%);pointer-events:none}
+.bar{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:22px;padding-bottom:22px}
+.bar b{font-weight:600;letter-spacing:-.01em}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
+.bar nav a{text-decoration:none;opacity:.85}
+.bar nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.lead{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:32px;align-items:end;padding-top:clamp(20px,4vw,56px);padding-bottom:clamp(24px,3vw,36px)}
+.lead h1{font-size:clamp(46px,7.4vw,104px);line-height:.96}
+.lead h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.lead h1 .w>span{display:inline-block;animation:rise 1s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--d)}
+@keyframes rise{from{transform:translateY(108%)}to{transform:none}}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-5%,4%) scale(1.06)}100%{transform:translate(4%,-3%) scale(1.02)}}
+.who{font-size:17px;color:#e3e7ff}
+.who strong{display:block;color:#fff;font-weight:600;font-size:19px;margin-bottom:6px}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.me strong{margin:0}
+.av{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px var(--lime);background:#14229c}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid rgba(255,255,255,.55);transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:#fff;color:var(--blue);border-color:#fff}
+.btn.lime{background:var(--lime);color:#0d0e12;border-color:var(--lime)}
+.btn.lime:hover{background:#fff;border-color:#fff}
+
+/* pieza firma */
+.pipe{position:relative;border-radius:18px;background:linear-gradient(180deg,rgba(10,22,170,.55),rgba(10,22,170,.25));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);padding:16px 16px 18px}
+.ph{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding:2px 4px 10px}
+.ph .mono{font-size:13px;color:#c9d0ff}
+.qs{display:flex;flex-wrap:wrap;gap:8px}
+.q{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:14.5px;text-align:left;transition:background .2s,border-color .2s}
+.q:hover{border-color:#fff}
+.q[aria-pressed=true]{background:var(--lime);color:#0d0e12;border-color:var(--lime)}
+.stage{position:relative;height:360px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stg{position:absolute;transform:translate(-50%,0);background:none;border:0;padding:4px 6px;cursor:help;color:#fff;text-align:center;font-size:14px;line-height:1.25;white-space:nowrap;border-radius:6px}
+.stg small{display:block;font:12.5px "Geist Mono",monospace;color:#b9c3ff}
+.stg:hover,.stg:focus-visible,.stg.on{background:rgba(255,255,255,.1)}
+.stage.vt .stg{background:rgb(22,43,220)}.stage.vt .stg:hover,.stage.vt .stg:focus-visible,.stage.vt .stg.on{background:rgb(52,72,226)}
+.cap{min-height:48px;margin:4px 4px 12px;padding:10px 14px;border-left:3px solid var(--lime);background:rgba(255,255,255,.06);font-size:15px;color:#eef0ff;border-radius:0 8px 8px 0}
+.cap b{color:var(--lime);font-weight:600}
+.res{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.ans{background:#fff;color:#0d0e12;border-radius:12px;padding:16px 18px;min-height:150px;display:flex;flex-direction:column}
+#asrc{margin-bottom:14px!important}
+.jv{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;background:var(--lime);color:#0d0e12}
+.jv span{font:12.5px "Geist Mono",monospace;color:#3b4a00}
+.jv b{font-size:17px;font-weight:600;text-align:right}
+.tsum{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font:12.5px "Geist Mono",monospace;color:#b9c3ff}
+.tsum b{margin-left:8px;color:#fff;font:600 16px Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ans .lab{font:12.5px "Geist Mono",monospace;color:#5a606b;margin-bottom:6px}
+#atext{font-size:17px;line-height:1.5;min-height:52px}
+.cite{display:inline-block;min-width:22px;padding:0 6px;margin:0 1px;border-radius:5px;background:var(--blue);color:#fff;font:600 12px/20px "Geist Mono",monospace;text-align:center;vertical-align:1px}
+#asrc{margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:#5a606b}
+#asrc li{margin-top:2px}
+.tabs{display:inline-flex;padding:3px;border-radius:999px;background:rgba(0,0,0,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.tab{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:none;color:#dfe4ff;cursor:pointer;font-size:14px;font-weight:600}
+.tab[aria-selected=true]{background:#fff;color:#1f3bff}
+.pipe>.qs{padding:0 4px 4px}
+.res[hidden]{display:none}.res.ev{grid-template-columns:minmax(0,1fr)}
+.ev .evp{gap:10px}
+.evr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.4em 5.6em 3.6em;gap:10px;align-items:center;font:13px "Geist Mono",monospace;color:#c9d0ff;padding:6px 8px;border-radius:8px;transition:background .3s}
+.evr.evhd{font-size:11.5px;color:#8f9dff;padding-top:0;padding-bottom:0}
+.evr .en{color:#fff;font-family:Geist,system-ui,sans-serif;font-weight:600;font-size:15px}
+.evr .eb{position:relative;height:10px;border-radius:3px;background:rgba(255,255,255,.08)}
+.evr .eb i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:#8f9dff}
+.evr .eb u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;opacity:.6}
+.evr .eq{color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.evr .ec,.evr .el{text-align:right}
+.evr.win{background:rgba(214,255,61,.12)}.evr.win .eb i{background:var(--lime)}
+.evr.fail .eq,.evr.fail .en{color:#ff9a7a}
+#evrows{display:grid;gap:4px}
+.trace{border-radius:12px;padding:12px 14px;background:rgba(5,12,90,.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);display:flex;flex-direction:column;gap:7px}
+.trh{display:flex;justify-content:space-between;align-items:baseline;font:12.5px "Geist Mono",monospace;color:#b9c3ff}
+.trh b{color:#fff;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+#spans{display:grid;gap:6px;min-height:60px}
+.sp{display:grid;grid-template-columns:minmax(0,13.5em) minmax(0,1fr) 3em;gap:8px;align-items:center;font:12.5px "Geist Mono",monospace;color:#b9c3ff}
+.sp .sn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
+.sp .tr{position:relative;height:9px;border-radius:3px;background:rgba(255,255,255,.07)}
+.sp .tr i{position:absolute;top:0;bottom:0;width:0;border-radius:3px;background:#8f9dff}
+.sp.on .sn{color:#fff}.sp.on .tr i{background:var(--lime)}
+.sp.human .tr i{background:repeating-linear-gradient(135deg,var(--lime) 0 4px,rgba(214,255,61,.35) 4px 8px)}
+.sp.human .sn{color:var(--lime)}
+.sp .sd{text-align:right;font-variant-numeric:tabular-nums}
+.mets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+.met{border-radius:10px;padding:8px 12px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.met span{display:block;font:12.5px "Geist Mono",monospace;color:#b9c3ff}
+.met b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.met.j{grid-column:1/-1;background:var(--lime);color:#0d0e12;box-shadow:none}
+.met.j span{color:#3b4a00}
+.disc{margin:10px 4px 0;font-size:13px;color:#c9d0ff}
+
+/* qué hago */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.big{font-size:clamp(19px,1.8vw,22px);line-height:1.5;margin:22px 0 0;max-width:34em}
+.facts{display:grid;gap:0;border-top:1px solid var(--ink)}
+.fact{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.fact dt{font:14px "Geist Mono",monospace;color:var(--soft);padding-top:3px}
+.fact dd{margin:0}
+.fact dd b{font-weight:600}
+
+.qh{margin-top:28px}.qh .big{margin-top:0}
+.que-h2{max-width:18em}
+/* cómo trabajo */
+.how{background:var(--card)}
+.rules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:40px}
+.rule{background:var(--bg);border-radius:16px;padding:20px 20px 22px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .25s ease,box-shadow .25s}
+.rule:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px var(--blueink)}
+.rule svg{width:64px;height:64px;display:block;margin-bottom:16px}
+.rule p{margin:0;font-size:15.5px;color:var(--soft)}
+.rule svg *{transform-box:view-box}
+.rule.play:nth-child(1) rect{transform-origin:6px 0;animation:grow .7s cubic-bezier(.2,.75,.2,1) both}
+.rule.play:nth-child(1) rect:nth-of-type(2){animation-delay:.12s}.rule.play:nth-child(1) rect:nth-of-type(3){animation-delay:.24s}.rule.play:nth-child(1) rect:nth-of-type(4){animation-delay:.36s}
+@keyframes grow{from{transform:scaleX(0)}}
+.rule.play:nth-child(2) path{stroke-dasharray:40;animation:draw .6s .35s ease-out both}
+.rule.play:nth-child(2) circle{transform-origin:30px 34px;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+.rule.play:nth-child(2) circle:nth-of-type(2){animation-delay:.08s}.rule.play:nth-child(2) circle:nth-of-type(3){animation-delay:.16s}
+@keyframes draw{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.rule.play:nth-child(3) path:nth-of-type(3){transform-origin:32px 46px;animation:needle 1.1s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes needle{from{transform:rotate(-95deg)}}
+.rule.play:nth-child(4) path:nth-of-type(1){animation:flow 1s linear 2}
+.rule.play:nth-child(4) circle{animation:knock 1.2s ease-in-out both}
+@keyframes flow{to{stroke-dashoffset:-16}}
+@keyframes knock{0%,100%{transform:none}30%{transform:translateY(8px)}60%{transform:translateY(-3px)}}
+.rule.play:nth-child(5) circle:not(:first-child):not(:last-child){transform-origin:32px 32px;animation:orbit 1.4s cubic-bezier(.5,0,.2,1) both}
+@keyframes orbit{from{transform:rotate(-90deg)}}
+
+/* experiencia */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px);margin-top:40px}
+.meta{border-top:1px solid var(--ink);padding-top:14px}
+.meta p{margin:0 0 4px}
+.meta .mono{font-size:14px;color:var(--soft)}
+.meta .tagrow{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font:13px/1.7 "Geist Mono",monospace;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+.blocks{display:grid;gap:22px}
+.blocks h3{color:var(--blueink)}
+.blocks p{margin:0}
+.blocks ul{margin:0;padding-left:20px}
+.blocks li{margin-bottom:6px}
+.line{position:relative;margin-top:64px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.line::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--ink) 0 71%,transparent 71%),repeating-linear-gradient(90deg,var(--soft) 0 6px,transparent 6px 12px)}
+.pt{position:relative;padding-top:30px;font-size:15px}
+.pt::before{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--ink)}
+.pt.cur::before{background:var(--lime);box-shadow:inset 0 0 0 3px var(--ink)}
+.pt.fut::before{box-shadow:inset 0 0 0 2px var(--soft)}
+.pt b{display:block;font:500 14px "Geist Mono",monospace;color:var(--soft)}
+
+/* proyectos */
+.proj{background:#0d0e12;color:#eceef3}
+.proj .intro{color:#a8afbb;max-width:44em;margin:18px 0 0}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:40px}
+.cell{position:relative;border-radius:18px;padding:22px;background:#16181f;box-shadow:inset 0 0 0 1px #262a33;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.cell p{margin:0;color:#a8afbb;font-size:15.5px}
+.cell h3{color:#fff;font-size:22px}
+.cell svg{display:block;width:100%;height:auto;margin-top:auto}
+.cell::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,-400px) var(--my,-400px),rgba(214,255,61,.11),transparent 60%);pointer-events:none;opacity:0;transition:opacity .3s}
+.cell:hover::after{opacity:1}
+.tg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.org{font:12.5px "Geist Mono",monospace;color:#8f96a3}
+.c-sim .org{color:#c9d0ff}
+.c-doc svg,.c-form svg,.c-laia svg,.c-lab svg{max-width:440px}
+.st{align-self:flex-start;font:12.5px/1.8 "Geist Mono",monospace;padding:0 10px;border-radius:999px;white-space:nowrap}
+.st.dev,.st.prod{background:var(--lime);color:#0d0e12}
+.st.prod{background:#fff}
+.st.dis{background:#2a3bff;color:#fff}
+.st.plan{box-shadow:inset 0 0 0 1px #4a505c;color:#c9ced8}
+.c-sim{grid-column:span 4;grid-row:span 2;background:linear-gradient(160deg,#1f3bff,#14229c);box-shadow:none}
+.c-sim p{color:#dfe4ff}
+.c-sim .st{background:rgba(255,255,255,.16);color:#fff}
+.dec{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:10px;color:#dfe4ff;font-size:15.5px}
+.dec li{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.08)}
+.dec b{color:#fff;font-weight:600}
+.c-doc,.c-form{grid-column:span 3}
+.c-sim,.c-ata{grid-column:span 6}
+.c-sim{grid-row:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;row-gap:10px;align-content:start}
+.c-sim>*{grid-column:1}
+.c-sim>.dec{grid-column:2;grid-row:1/span 5;margin:0;align-self:start}
+.ata{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.atp{border-radius:14px;padding:16px;background:#1d2029;box-shadow:inset 0 0 0 1px #2c303a}
+.atp.main{box-shadow:inset 0 0 0 1.5px var(--lime)}
+.atp h4{margin:4px 0 6px;color:#fff;font-size:17px;font-weight:600}
+.atp p{font-size:14.5px}
+.c-ata .note-s{color:#8f96a3!important}
+.privado{margin-top:18px;font-size:14px;color:#a8afbb}
+.note-s{font-size:14px!important;color:#c9d0ff!important}
+
+/* stack y ahora */
+.cols4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.cols4 h3{font:500 14px "Geist Mono",monospace;color:var(--soft);border-top:1px solid var(--ink);padding-top:12px;margin-bottom:10px}
+.cols4 ul{list-style:none;margin:0;padding:0}
+.cols4 li{padding:5px 0;border-bottom:1px solid var(--line)}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:40px}
+.nowc{border-radius:16px;padding:20px;background:var(--card)}
+.nowc b{display:block;font:500 14px "Geist Mono",monospace;color:var(--blueink);margin-bottom:6px}
+.nowc p{margin:0;font-size:16px}
+
+/* contacto */
+.end{background:var(--blue);color:#fff;padding:clamp(64px,9vw,128px) 0 32px}
+.end h2{font-size:clamp(56px,10vw,150px);line-height:.9}
+.end p{max-width:36em;color:#e3e7ff;margin:22px 0 0;font-size:19px}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid rgba(255,255,255,.4)}
+.links a,.links div{display:block;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.4);text-decoration:none;font-size:18px}
+.links a:hover{color:var(--lime)}
+.links span{display:block;font:13px "Geist Mono",monospace;color:#c9d0ff}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:56px;font-size:13.5px;color:#c9d0ff}
+
+@media(max-width:900px){
+.lead,.two,.case{grid-template-columns:minmax(0,1fr)}
+.res{grid-template-columns:minmax(0,1fr)}
+.bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c-sim,.c-ata{grid-column:span 2}.c-doc,.c-form{grid-column:span 1}
+.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.rule:last-child{grid-column:1/-1}
+.line{grid-template-columns:minmax(0,1fr);gap:0;margin-left:2px}
+.line::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:var(--ink)}
+.pt{padding:0 0 18px 32px}
+.pt::before{top:3px}
+}
+@media(max-width:640px){
+.evr{grid-template-columns:minmax(0,1fr) 3.4em 5.6em 3.4em;row-gap:6px}.evr .eb{grid-column:1/-1;order:5}.evr.evhd span:nth-child(2){display:none}
+body{font-size:16px}
+.bar nav{display:none}
+.stage{height:560px}
+.bento{grid-template-columns:minmax(0,1fr)}
+.c-sim,.c-doc,.c-form,.c-ata{grid-column:auto}
+.c-sim{display:flex}
+.ata{grid-template-columns:minmax(0,1fr)}
+.cols4{grid-template-columns:minmax(0,1fr);gap:18px}
+.cols4 ul{display:flex;flex-wrap:wrap;gap:6px}
+.cols4 li{border:0;padding:2px 10px;border-radius:999px;background:var(--card);font-size:14.5px}
+.now{grid-template-columns:minmax(0,1fr)}
+.rules{grid-template-columns:minmax(0,1fr);gap:10px}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:16px}
+.rule svg{width:44px;height:44px;grid-row:span 2;margin:0}
+.rule h3{margin-bottom:2px}
+.line{grid-template-columns:minmax(0,1fr);gap:0;margin-left:2px}
+.line::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:var(--ink)}
+.pt{padding:0 0 18px 32px}
+.pt::before{top:3px}
+.links{grid-template-columns:minmax(0,1fr)}
+.fact{grid-template-columns:minmax(0,1fr);gap:2px}
+.mets{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jv b{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* animaciones de entrada y de detalle */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.75,.2,1);transition-delay:var(--rd,0ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .line::before{transform-origin:left center;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.4,0,.2,1)}
+.js .line.in::before{transform:none}
+.js .end h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.js .end h2 .w>span{display:inline-block;transform:translateY(108%);transition:transform 1.1s cubic-bezier(.2,.75,.2,1)}
+.js .end h2.in .w>span{transform:none}
+.c-doc svg path,.c-form svg path{animation:flowd 1.4s linear infinite}
+@keyframes flowd{to{stroke-dashoffset:-18}}
+.c-doc svg circle{transform-box:fill-box;transform-origin:center;animation:okp 3.2s ease-in-out infinite}
+@keyframes okp{0%,70%,100%{transform:none}80%{transform:scale(1.14)}}
+.c-form svg g[fill="#d6ff3d"] rect{transform-box:fill-box;transform-origin:left center;animation:fillf 4s cubic-bezier(.2,.75,.2,1) infinite}
+.c-form svg g[fill="#d6ff3d"] rect:nth-child(2){animation-delay:.5s}
+@keyframes fillf{0%,8%{transform:scaleX(0)}30%,88%{transform:none}100%{transform:scaleX(0)}}
+.c-sim svg path[stroke-dasharray],.c-sim svg g>path:nth-child(4){animation:flowd 1.4s linear infinite}
+.atp.main{animation:glowm 3.6s ease-in-out infinite}
+@keyframes glowm{0%,100%{box-shadow:inset 0 0 0 1.5px var(--lime)}50%{box-shadow:inset 0 0 0 1.5px var(--lime),0 0 24px rgba(214,255,61,.18)}}
+@media(max-width:900px){.js .line::before{transform-origin:center top;transform:scaleY(0)}.js .line.in::before{transform:none}}
+/* modo edición */
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="wrap bar"><b>Diego Andrés Afanador</b><nav aria-label="Secciones"><a href="#que-hago">Qué hago</a><a href="#como">Cómo trabajo</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav></div>
+  <div class="wrap lead">
+    <h1>Construyo sistemas de IA que se pueden medir.</h1>
+    <div class="who"><div class="me"><img class="av" src="foto.jpg" alt="Foto de Diego Andrés Afanador" width="72" height="72"><strong>Backend Java · Soluciones de IA aplicada</strong></div><span class="wt">Java 21 y Spring Boot. IA en producción para el sector público desde 2025.</span>
+      <div class="cta"><a class="btn lime" href="#proyectos">Ver proyectos</a><a class="btn" href="#contacto">Contactar</a></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="pipe" id="pipe">
+      <div class="ph"><div class="tabs" role="tablist" aria-label="Vista de la demo"><button type="button" class="tab" role="tab" data-m="prod" aria-selected="true">En producción</button><button type="button" class="tab" role="tab" data-m="eval" aria-selected="false">Antes: elegir el modelo</button></div><span class="mono" id="phd"></span></div>
+      <div class="qs" id="qs" role="group" aria-label="Ejemplos"></div>
+      <div class="stage" id="stage"><canvas id="cv" aria-hidden="true"></canvas></div>
+      <div class="cap" id="cap" aria-live="polite">Toca o pasa el ratón por cada pieza para ver qué decido en ella.</div>
+      <div class="res" id="resP">
+        <div class="ans"><div class="lab" id="qlab">petición</div><div id="atext" aria-live="polite"></div><ul id="asrc"></ul><div class="jv"><span>revisión</span><b id="m5">·</b></div></div>
+        <div class="trace" aria-label="Traza de la ejecución">
+          <div class="trh"><span>traza</span><b id="tt">0,0 s</b></div>
+          <div id="spans"></div>
+          <div class="tsum"><span>coste<b id="m3">·</b></span><span>modelo<b id="m4">·</b></span></div>
+        </div>
+      </div>
+      <div class="res ev" id="resE" hidden>
+        <div class="trace evp">
+          <div class="trh"><span id="evh">·</span></div>
+          <div class="evr evhd"><span>modelo</span><span>calidad según el juez</span><span></span><span>coste</span><span>tiempo</span></div>
+          <div id="evrows"></div>
+          <div class="jv"><span>elegido</span><b id="evw">·</b></div>
+        </div>
+      </div>
+      <p class="disc">Simulación con documentos, normas y casos inventados, basada en cómo trabajo. Las cifras son ilustrativas, no mediciones de ningún sistema real.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="que-hago">
+  <div class="wrap">
+  <h2 class="que-h2">Llevo la IA de la prueba de concepto a producción, con trazas, costes y evaluación.</h2>
+  <div class="two qh">
+    <div>
+      <p class="big">Una demo con un modelo de lenguaje se hace en una tarde. Que funcione cada día, que se pueda auditar, que no se dispare la factura y que sepamos si responde bien es otro trabajo. Ese es el mío: el backend que integra y sostiene la IA.</p>
+    </div>
+    <dl class="facts">
+      <div class="fact"><dt>ahora</dt><dd><b>AXPE</b>, desde 2025: IA en producción para el sector público.</dd></div>
+      <div class="fact"><dt>especialidad</dt><dd>Backend Java para sistemas con LLM: agentes, RAG y evaluación.</dd></div>
+      <div class="fact"><dt>busco</dt><dd>Equipo donde la IA sea producto, híbrido cerca de Laredo.</dd></div>
+    </dl>
+  </div>
+  </div>
+</section>
+
+<section class="how" id="como">
+  <div class="wrap">
+    <h2>Cinco reglas que aplico en cada sistema.</h2>
+    <div class="rules">
+      <article class="rule"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="30" height="7" rx="3" fill="var(--blueink)"/><rect x="18" y="22" width="22" height="7" rx="3" fill="var(--blueink)" opacity=".7"/><rect x="26" y="34" width="30" height="7" rx="3" fill="var(--lime)"/><rect x="14" y="46" width="16" height="7" rx="3" fill="var(--blueink)" opacity=".45"/><path d="M4 6v52" stroke="currentColor" stroke-width="2"/></svg><h3>Todo deja rastro</h3><p>Cada llamada a un modelo se guarda: entrada, salida, modelo, tiempo y coste. Sin eso no se puede depurar ni auditar.</p></article>
+      <article class="rule"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="34" r="24" fill="none" stroke="var(--blueink)" stroke-width="3"/><circle cx="30" cy="34" r="14" fill="none" stroke="var(--blueink)" stroke-width="3" opacity=".6"/><circle cx="30" cy="34" r="5" fill="var(--lime)" stroke="currentColor" stroke-width="2"/><path d="M40 8l6 6 12-12" stroke="currentColor" stroke-width="3" fill="none" transform="translate(0 6)"/></svg><h3>Si no se mide, no funciona</h3><p>Casos de referencia revisados por personas y un juez LLM calibrado. Cada cambio se compara con el anterior.</p></article>
+      <article class="rule"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 46a24 24 0 0 1 48 0" fill="none" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><path d="M8 46a24 24 0 0 1 30-23" fill="none" stroke="var(--blueink)" stroke-width="8" stroke-linecap="round"/><path d="M32 46l12-16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="46" r="5" fill="var(--lime)" stroke="currentColor" stroke-width="2"/></svg><h3>El coste es un requisito</h3><p>El modelo adecuado para cada tarea, no el más grande. El coste por respuesta se conoce antes de salir a producción.</p></article>
+      <article class="rule"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="8" height="42" rx="2" fill="var(--blueink)"/><rect x="46" y="14" width="8" height="42" rx="2" fill="var(--blueink)"/><path d="M18 30h28" stroke="currentColor" stroke-width="3" stroke-dasharray="4 4"/><circle cx="32" cy="16" r="7" fill="var(--lime)" stroke="currentColor" stroke-width="2"/><path d="M4 44h56" stroke="currentColor" stroke-width="3"/><path d="M52 40l6 4-6 4" stroke="currentColor" stroke-width="3" fill="none"/></svg><h3>Una persona aprueba lo que escribe</h3><p>La IA lee y propone; lo que cambia datos pasa por confirmación humana y queda en un registro de auditoría.</p></article>
+      <article class="rule"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="32" cy="11" r="7" fill="var(--blueink)"/><circle cx="53" cy="32" r="7" fill="var(--blueink)" opacity=".75"/><circle cx="32" cy="53" r="7" fill="var(--blueink)" opacity=".55"/><circle cx="11" cy="32" r="7" fill="var(--blueink)" opacity=".35"/><circle cx="32" cy="32" r="6" fill="var(--lime)" stroke="currentColor" stroke-width="2"/></svg><h3>Agentes con roles claros</h3><p>Uno planifica, otro implementa, otro revisa, otro prueba. Yo decido y corrijo el rumbo. Así desarrollo mis proyectos.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <h2>IA en producción para el sector público.</h2>
+    <div class="case">
+      <div class="meta">
+        <p><b>AXPE</b></p>
+        <p class="mono">marzo de 2025 · hoy</p>
+        <p class="mono">prácticas y, desde junio de 2025, en plantilla</p>
+        <div class="tagrow"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">PostgreSQL</span><span class="tag">Azure AI</span><span class="tag">n8n</span><span class="tag">Keycloak</span></div>
+      </div>
+      <div class="blocks">
+        <div><h3>El problema</h3><p>Llevar modelos de IA a servicios públicos reales: que respondan bien, que se puedan auditar y que su coste esté controlado.</p></div>
+        <div><h3>Mi papel</h3><p>Responsable técnico de una plataforma de IA pensada para adaptarse a procesos distintos sin reescribirla. Sobre ella han salido varios productos, que cuento más abajo.</p></div>
+        <div><h3>Lo que hice</h3><ul>
+          <li>La persistencia y la trazabilidad, incluido el coste de cada llamada a modelos.</li>
+          <li>Un sistema de evaluación de LLM, con casos de referencia y un modelo de primer nivel como juez, para elegir el modelo adecuado para cada tarea.</li>
+          <li>Un asistente técnico para rellenar formularios administrativos complejos.</li>
+          <li>Una prueba de concepto de RAG sobre normativas y legislación.</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="line" aria-label="Trayectoria">
+      <div class="pt"><b>2022</b>Técnico en Sistemas Microinformáticos y Redes</div>
+      <div class="pt"><b>2025</b>Técnico superior en Desarrollo de Aplicaciones Web</div>
+      <div class="pt"><b>mar 2025</b>Prácticas en AXPE</div>
+      <div class="pt"><b>jun 2025</b>En plantilla: IA en producción</div>
+      <div class="pt cur"><b>2026</b>AtalaIA y el simulador, proyectos propios.</div>
+      <div class="pt fut"><b>abr 2027</b>Fin de la especialización en IA y Big Data</div>
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="proyectos">
+  <div class="wrap">
+    <h2>Lo que he construido.</h2>
+    <p class="intro">Cada pieza resuelve un problema distinto. Las del ámbito laboral funcionan en el sector público y su código es privado; las personales están en desarrollo y, por ahora, tampoco son públicas. Aquí cuento qué hacen y cómo las pensé.</p>
+    <div class="bento">
+      <article class="cell c-doc"><div class="tg"><span class="st prod">trabajo</span><span class="org">AXPE · en producción</span></div><h3>Plataforma de análisis documental</h3><p>Revisa la documentación que llega con cada solicitud y propone una decisión explicada. Se configura con plantillas para servir a procesos distintos sin tocar código.</p>
+        <svg viewBox="0 0 360 70" aria-hidden="true"><g fill="#1d2029" stroke="#363b47"><rect x="4" y="10" width="40" height="50" rx="5"/><rect x="14" y="4" width="40" height="50" rx="5"/></g><g fill="#363b47"><rect x="22" y="16" width="24" height="4" rx="2"/><rect x="22" y="26" width="18" height="4" rx="2"/><rect x="22" y="36" width="22" height="4" rx="2"/></g><path d="M66 32h70" stroke="#4a505c" stroke-width="2" stroke-dasharray="4 5"/><rect x="142" y="12" width="88" height="40" rx="10" fill="#2a3bff"/><text x="186" y="37" text-anchor="middle" font-family="Geist Mono,monospace" font-size="12" fill="#fff">plantilla</text><path d="M236 32h52" stroke="#4a505c" stroke-width="2" stroke-dasharray="4 5"/><circle cx="314" cy="32" r="20" fill="#d6ff3d"/><path d="M305 32l6 6 12-12" stroke="#0d0e12" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      </article>
+      <article class="cell c-form"><div class="tg"><span class="st prod">trabajo</span><span class="org">AXPE · sector público</span></div><h3>Asistente de formularios</h3><p>Un asistente técnico que propone al usuario posibles valores para un formulario tras analizar documentación compleja o legislativa.</p>
+        <svg viewBox="0 0 360 70" aria-hidden="true"><g fill="#1d2029" stroke="#363b47"><rect x="4" y="8" width="44" height="56" rx="5"/></g><g fill="#363b47"><rect x="12" y="18" width="28" height="4" rx="2"/><rect x="12" y="28" width="22" height="4" rx="2"/><rect x="12" y="38" width="26" height="4" rx="2"/><rect x="12" y="48" width="18" height="4" rx="2"/></g><path d="M62 36h60" stroke="#4a505c" stroke-width="2" stroke-dasharray="4 5"/><rect x="128" y="20" width="36" height="32" rx="8" fill="#2a3bff"/><circle cx="140" cy="36" r="2.4" fill="#fff"/><circle cx="146" cy="36" r="2.4" fill="#fff"/><circle cx="152" cy="36" r="2.4" fill="#fff"/><path d="M170 36h44" stroke="#4a505c" stroke-width="2" stroke-dasharray="4 5"/><g fill="#1d2029" stroke="#363b47"><rect x="222" y="4" width="134" height="18" rx="4"/><rect x="222" y="26" width="134" height="18" rx="4"/><rect x="222" y="48" width="134" height="18" rx="4"/></g><g fill="none" stroke="#d6ff3d" stroke-dasharray="3 3"><rect x="226" y="8" width="70" height="10" rx="3"/><rect x="226" y="30" width="92" height="10" rx="3"/></g><g fill="#d6ff3d"><rect x="230" y="11" width="56" height="4" rx="2"/><rect x="230" y="33" width="74" height="4" rx="2"/></g><rect x="230" y="55" width="40" height="4" rx="2" fill="#4a505c"/></svg>
+      </article>
+      <article class="cell c-sim"><div class="tg"><span class="st">personal</span><span class="org">banco de pruebas · privado</span></div><h3>Un simulador de mundo como laboratorio</h3><p>Mi proyecto personal más grande, con algo de videojuego en desarrollo. Nació para probar cómo se desarrolla software hoy cuando los cimientos son la IA, y sigue siendo mi banco de pruebas para sistemas, enfoques y tecnologías. En el trabajo escribo Java; aquí el código lo escribe un equipo de agentes y yo lo dirijo: leo y audito el código, decido estrategias y tecnologías, cambio lo que no me convence y marco el rumbo. Desde agosto de 2026, más de 6.000 commits y unos 690 encargos.</p>
+        <ul class="dec">
+          <li><b>Desarrollo agéntico con roles fijos.</b> Uno planifica, otro implementa, otro revisa y otro prueba. El revisor auditó 618 entregas y rechazó el 5,5 %.</li>
+          <li><b>Decisiones probadas y descartadas.</b> Un pipeline con varios modelos a través de OpenRouter, retirado en octubre, y un almacén columnar con DuckDB para acelerar la lectura de datos del motor, que planteamos y descartamos.</li>
+          <li><b>Skills generadas para el propio equipo</b> y goldens de trayectoria determinista que avisan cuando un cambio altera la simulación.</li>
+          <li><b>Rendimiento medido, no supuesto.</b> El motor procesa un 22 % más de ciclos por segundo, el estado completo que recibe el visor bajó de 3,4 MB a 350 KB comprimido y cada actualización, de 200 KB a 4,8 KB.</li>
+        </ul>
+        <svg viewBox="0 0 520 96" aria-label="Ciclo del equipo de agentes: planifica, implementa, revisa, prueba y vuelta a empezar" role="img"><circle class="trav" r="4.5" fill="#d6ff3d"><animateMotion dur="6s" repeatCount="indefinite" path="M110 38H412M464 58V78H58V60" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g font-family="Geist Mono,monospace" font-size="12.5" text-anchor="middle"><rect x="6" y="18" width="104" height="40" rx="20" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><text x="58" y="43" fill="#fff">planifica</text><rect x="142" y="18" width="104" height="40" rx="20" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><text x="194" y="43" fill="#fff">implementa</text><rect x="278" y="18" width="104" height="40" rx="20" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><text x="330" y="43" fill="#fff">revisa</text><rect x="414" y="18" width="100" height="40" rx="20" fill="#d6ff3d"/><text x="464" y="43" fill="#0d0e12">prueba</text></g><g stroke="rgba(255,255,255,.6)" stroke-width="2" fill="none"><path d="M110 38h30"/><path d="M246 38h30"/><path d="M382 38h30"/><path d="M464 58v20H58V60" stroke-dasharray="4 5"/><path d="M52 66l6-7 6 7"/></g></svg>
+        <p class="note-s">El código no es público. Aquí cuento cómo lo dirijo; el detalle, en una entrevista.</p>
+      </article>
+      <article class="cell c-ata"><div class="tg"><span class="st dev">personal</span><span class="org">AtalaIA · privado</span></div><h3>AtalaIA, mis herramientas de IA</h3><p>Herramientas de IA para mi día a día, construidas con el mismo método que aplico en el trabajo. Código y documentación en inglés; el plan es publicarlas con sus resultados de evaluación a lo largo de 2027.</p>
+        <div class="ata">
+          <div class="atp main"><span class="org">en desarrollo</span><h4>RAG con fuentes</h4><p>Java, Spring AI y pgvector. Cita sus fuentes, registra el coste de cada llamada y se ofrece a otros agentes como herramienta MCP de solo lectura.</p></div>
+          <div class="atp"><span class="org">en diseño</span><h4>Evaluación</h4><p>Casos de referencia revisados por una persona y versionados. Compara modelos y versiones en calidad y coste para elegir el adecuado en cada tarea.</p></div>
+          <div class="atp"><span class="org">planificado</span><h4>laIA</h4><p>Un agente personal que consulta el RAG, con permisos escritos en código y confirmación humana antes de cambiar nada.</p></div>
+        </div>
+        <p class="note-s">Todo corre en un servidor propio, accesible solo por VPN, donde pruebo despliegue, observabilidad y límites de coste.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2>Herramientas que uso de verdad.</h2>
+    <div class="cols4">
+      <div><h3>backend</h3><ul><li>Java 21</li><li>Spring Boot</li><li>Hibernate</li><li>Kafka</li><li>Keycloak y JWT</li></ul></div>
+      <div><h3>ia</h3><ul><li>Azure AI Foundry</li><li>Document Intelligence</li><li>Spring AI</li><li>RAG y MCP</li><li>LLM como juez</li></ul></div>
+      <div><h3>datos y más</h3><ul><li>PostgreSQL y pgvector</li><li>Docker</li><li>n8n</li><li>Python y FastAPI</li><li>Angular</li></ul></div>
+    </div>
+    <div class="now">
+      <div class="nowc"><b>construyendo</b><p>El primer hito de AtalaIA · RAG, con su evaluación desde el primer día.</p></div>
+      <div class="nowc"><b>mejorando</b><p>Inglés, hoy en nivel B1. El código y la documentación de mis proyectos ya van en inglés.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="end" id="contacto">
+  <div class="wrap">
+    <h2>Hablemos.</h2>
+    <p>Mi trabajo empieza por entender el proceso y ver dónde aporta valor real la IA; después, llevo ese valor a producción. Si buscas a alguien que trabaje así, escríbeme.</p>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/diego-andres-afanador-779925373"><span>linkedin</span>diego-andres-afanador</a>
+      <a href="https://github.com/DAAF292"><span>github</span>DAAF292</a>
+    </div>
+    <div class="foot"><span>Diego Andrés Afanador · 2026</span><a href="#top">Volver arriba</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* titular: palabras que suben una vez al cargar */
+const h1=$('.lead h1');
+function splitH1(){h1.innerHTML=h1.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" style="--d:${i*55}ms"><span>${esc(w)}</span></span>`).join(' ')}
+if(!reduce)splitH1();
+
+/* demo: en producción (cómo funciona una petición) y antes (qué modelo hace cada tarea) */
+const MODES={
+ prod:{head:'en producción: una petición real, de principio a fin',
+  nodes:{in:{t:'Entrada',s:'petición'},read:{t:'Lectura',s:'documentos'},rag:{t:'Búsqueda',s:'RAG'},tpl:{t:'Plantilla',s:'reglas'},model:{t:'Modelo',s:'pasarela'},hum:{t:'Persona',s:'decide'}},
+  desc:{in:'Llega una solicitud con sus documentos, o una pregunta en lenguaje natural.',
+   read:'Se extrae texto, tablas y campos de cada documento antes de que ningún modelo opine.',
+   rag:'Recupera normativa o documentación propia y la cita. Sin fuente, no hay respuesta.',
+   tpl:'Las reglas de cada proceso viven en una plantilla de configuración: un proceso nuevo no exige reescribir el sistema.',
+   model:'La pasarela usa el modelo que ganó la evaluación para esa tarea y anota el tiempo y el coste de cada llamada.',
+   hum:'La IA propone y una persona revisa y decide. Todo queda trazado.'},
+  L:{h:{in:[.06,.5],read:[.26,.5],rag:[.48,.2],tpl:[.48,.8],model:[.70,.5],hum:[.92,.5]},v:{in:[.5,.06],read:[.5,.25],rag:[.2,.46],tpl:[.8,.46],model:[.5,.68],hum:[.5,.9]}},
+  col:['rag','tpl'],
+  edges:[['in','read'],['in','rag'],['read','rag'],['read','tpl'],['rag','model'],['tpl','model'],['model','hum']],
+  prev:{read:['in'],rag:['read','in'],tpl:['read'],model:['rag','tpl'],hum:['model']},
+  sc:[
+   {q:'¿Viene completa esta solicitud?',a:'No. Faltan 2 de los 6 documentos exigidos: la acreditación de la representación y un certificado en vigor, porque el aportado caducó en marzo [1]. Ambos los pide el requisito 4 [2]. Propuesta: pedir que se subsane.',src:['Lectura: 6 documentos del expediente de ejemplo','Plantilla: requisitos del procedimiento (inventado)'],
+    sp:[['lectura · documentos','read',0,.9],['plantilla · requisitos','tpl',.9,.3],['modelo · compara','model',1.2,1.0],['persona · revisa','hum',2.2,1.1,1]],cost:'0,0034 €',mod:'mediano',st:'propuesta lista para que decida una persona'},
+   {q:'Propón los valores de este formulario',a:'Propongo 9 de los 12 campos, cada uno con el documento del que sale [1] y la instrucción que lo regula [2]. Los otros 3 quedan en blanco: no hay datos suficientes para proponerlos.',src:['Lectura: documentos aportados por el solicitante (inventados)','Búsqueda: instrucciones del formulario'],
+    sp:[['lectura · documentos','read',0,.8],['búsqueda · instrucciones','rag',.8,.5],['modelo · extrae','model',1.3,.9],['persona · revisa','hum',2.2,1.1,1]],cost:'0,0015 €',mod:'pequeño',st:'la persona acepta 9 campos y completa 3'},
+   {q:'¿Qué plazo hay para presentar una alegación?',a:'Diez días hábiles, contados desde el día siguiente a la notificación [1]. Si el último día es inhábil, el plazo pasa al primer día hábil siguiente [2].',src:['Búsqueda: reglamento de ejemplo, artículo 7','Búsqueda: reglamento de ejemplo, cómputo de plazos'],
+    sp:[['búsqueda · normativa','rag',0,.8],['modelo · redacta','model',.8,.9]],cost:'0,0041 €',mod:'grande',st:'respuesta con 2 citas comprobables'}
+  ]},
+ eval:{head:'antes de producción: qué modelo hace mejor cada tarea',
+  nodes:{gold:{t:'Casos',s:'referencia'},m1:{t:'Grande',s:'candidato'},m2:{t:'Mediano',s:'candidato'},m3:{t:'Pequeño',s:'candidato'},judge:{t:'Juez',s:'calibrado'}},
+  desc:{gold:'Casos reales anonimizados con su respuesta correcta, revisados por personas y versionados.',
+   m1:'Cada candidato resuelve los mismos casos con el mismo prompt. Se anotan coste y tiempo.',m2:'Cada candidato resuelve los mismos casos con el mismo prompt. Se anotan coste y tiempo.',m3:'Cada candidato resuelve los mismos casos con el mismo prompt. Se anotan coste y tiempo.',
+   judge:'Un juez LLM puntúa cada respuesta frente a la de referencia. Se calibra comparando sus notas con las de personas.'},
+  L:{h:{gold:[.08,.5],m1:[.47,.2],m2:[.47,.5],m3:[.47,.8],judge:[.86,.5]},v:{gold:[.5,.1],m1:[.18,.46],m2:[.5,.46],m3:[.82,.46],judge:[.5,.82]}},
+  col:['m1','m2','m3'],
+  edges:[['gold','m1'],['gold','m2'],['gold','m3'],['m1','judge'],['m2','judge'],['m3','judge']],
+  sc:[
+   {q:'Comprobar documentación',n:40,r:[['grande',96,'0,0090 €','4,1 s'],['mediano',94,'0,0034 €','2,2 s'],['pequeño',81,'0,0008 €','1,1 s']],w:1,why:'mediano: 94 % a un tercio del coste del grande'},
+   {q:'Proponer campos',n:60,r:[['grande',97,'0,0062 €','3,8 s'],['mediano',96,'0,0024 €','2,0 s'],['pequeño',95,'0,0015 €','1,2 s']],w:2,why:'pequeño: pasa el mínimo con el menor coste'},
+   {q:'Responder sobre normativa',n:50,r:[['grande',93,'0,0041 €','3,2 s'],['mediano',84,'0,0012 €','1,9 s'],['pequeño',71,'0,0005 €','1,0 s']],w:0,why:'grande: es el único que pasa el mínimo'}
+  ]}
+};
+const MIN=90,SPEED=1.5,ET=4.2;
+MODES.prod.sc.forEach(s=>s.T=Math.max(...s.sp.map(x=>x[2]+x[3])));
+const ORDER=[['prod',0],['prod',1],['prod',2],['eval',0],['eval',1],['eval',2]];
+let mode='prod',auto=true;
+const qs=$('#qs'),tabs=document.querySelectorAll('.tab');
+function chips(){const M=MODES[mode];qs.innerHTML=M.sc.map((x,i)=>`<button type="button" class="q" data-q="${i}" aria-pressed="false">${esc(x.q)}</button>`).join('');$('#phd').textContent=M.head;
+  tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.m===mode)));$('#resP').hidden=mode!=='prod';$('#resE').hidden=mode!=='eval';
+  Object.entries(labs).forEach(([m,o])=>Object.values(o).forEach(b=>b.hidden=m!==mode));$('#cap').textContent='Toca o pasa el ratón por cada pieza para ver qué decido en ella.'}
+qs.addEventListener('click',e=>{const b=e.target.closest('.q');if(!b)return;auto=false;start(mode,+b.dataset.q)});
+tabs.forEach(t=>t.addEventListener('click',()=>{auto=false;if(t.dataset.m!==mode)start(t.dataset.m,0)}));
+
+const stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d');
+let W=0,H=0,vert=false,P={},hov=null;
+const labs={prod:{},eval:{}};
+Object.entries(MODES).forEach(([m,M])=>Object.entries(M.nodes).forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.className='stg';b.innerHTML=`${esc(n.t)}<small>${esc(n.s)}</small>`;b.setAttribute('aria-label',`${n.t}: ${M.desc[k]}`);
+  const show=()=>{$('#cap').innerHTML=`<b>${esc(n.t)}.</b> ${esc(M.desc[k])}`;Object.values(labs[m]).forEach(l=>l.classList.toggle('on',l===b));hov=k};
+  b.addEventListener('mouseenter',show);b.addEventListener('focus',show);b.addEventListener('click',show);b.addEventListener('mouseleave',()=>{hov=null});stage.append(b);labs[m][k]=b}));
+function layout(){
+  W=stage.clientWidth;H=stage.clientHeight;const d=Math.min(devicePixelRatio||1,2);
+  cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);vert=W<600;stage.classList.toggle('vt',vert);
+  Object.entries(MODES).forEach(([m,M])=>{const L=M.L[vert?'v':'h'];Object.keys(M.nodes).forEach(k=>{const p={x:L[k][0]*W,y:L[k][1]*H,r:(k==='model'||k==='judge')?25:21};if(m===mode)P[k]=p;const b=labs[m][k],inCol=M.col.includes(k);
+    if(vert?!inCol:inCol){b.style.left=(p.x+p.r+12)+'px';b.style.top=(p.y-18)+'px';b.style.transform='none';b.style.textAlign='left'}
+    else{b.style.left=p.x+'px';b.style.top=(p.y+p.r+6)+'px';b.style.transform='translateX(-50%)';b.style.textAlign='center'}})});
+  if(reduce)draw(performance.now());
+}
+new ResizeObserver(layout).observe(stage);
+
+const lerp=(a,b,p)=>a+(b-a)*p,ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2,cl=p=>Math.max(0,Math.min(1,p));
+const cps=(a,b)=>vert?[{x:a.x,y:lerp(a.y,b.y,.5)},{x:b.x,y:lerp(a.y,b.y,.5)}]:[{x:lerp(a.x,b.x,.5),y:a.y},{x:lerp(a.x,b.x,.5),y:b.y}];
+function bez(a,b,p){const [c1,c2]=cps(a,b),u=1-p;return{x:u*u*u*a.x+3*u*u*p*c1.x+3*u*p*p*c2.x+p*p*p*b.x,y:u*u*u*a.y+3*u*u*p*c1.y+3*u*p*p*c2.y+p*p*p*b.y}}
+function edge(a,b){const [c1,c2]=cps(a,b);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.bezierCurveTo(c1.x,c1.y,c2.x,c2.y,b.x,b.y);ctx.stroke()}
+const LIME='#d6ff3d',fmt=n=>n.toFixed(1).replace('.',',');
+
+let R=null,nextAt=0;
+function start(m,i){
+  if(m!==mode){mode=m;chips();layout()}else if(!qs.children.length)chips();
+  const s=MODES[m].sc[i];R={m,i,s,t0:performance.now(),typed:false,done:false};
+  qs.querySelectorAll('.q').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.q===i)));
+  if(m==='prod'){$('#qlab').textContent=s.q;$('#atext').textContent='';$('#asrc').innerHTML='';
+    $('#spans').innerHTML=s.sp.map(x=>`<div class="sp${x[4]?' human':''}"><span class="sn">${esc(x[0])}</span><span class="tr"><i style="left:${x[2]/s.T*100}%"></i></span><span class="sd">${fmt(x[3])} s</span></div>`).join('');
+    ['m3','m4','m5'].forEach(k=>$('#'+k).textContent='·')}
+  else{$('#evh').textContent=`${s.n} casos de referencia · mínimo exigido ${MIN} %`;$('#evw').textContent='·';
+    $('#evrows').innerHTML=s.r.map((x,j)=>`<div class="evr" data-j="${j}"><span class="en">${esc(x[0])}</span><span class="eb"><i></i><u style="left:${(MIN-60)/40*100}%"></u></span><span class="eq">·</span><span class="ec">${esc(x[2])}</span><span class="el">${esc(x[3])}</span></div>`).join('')}
+  if(reduce){R.typed=true;R.done=true;if(m==='prod')answer(true);finish();draw(performance.now())}
+}
+function cites(s){return esc(s).replace(/\[(\d)\]/g,'<span class="cite">$1</span>')}
+function answer(now){const s=R.s,el=$('#atext');const fin=()=>{el.innerHTML=cites(s.a);$('#asrc').innerHTML=s.src.map((x,i)=>`<li>[${i+1}] ${esc(x)}</li>`).join('')};if(now){fin();return}
+  let k=0;const id=R;const tick=()=>{if(R!==id)return;k+=2;el.textContent=s.a.slice(0,k);if(k<s.a.length)setTimeout(tick,15);else fin()};tick()}
+function finish(){const s=R.s;
+  if(R.m==='prod'){$('#m3').textContent=s.cost;$('#m4').textContent=s.mod;$('#m5').textContent=s.st;$('#tt').textContent=fmt(s.T)+' s'}
+  else{document.querySelectorAll('#evrows .evr').forEach((r,j)=>{r.classList.toggle('win',j===s.w);r.classList.toggle('fail',s.r[j][1]<MIN);r.querySelector('i').style.width=((s.r[j][1]-60)/40*100)+'%';r.querySelector('.eq').textContent=s.r[j][1]+' %'});$('#evw').textContent=s.why}}
+
+function icon(k,p,on){
+  ctx.save();ctx.translate(p.x,p.y);ctx.strokeStyle=on?'#0d0e12':'#fff';ctx.fillStyle=on?'#0d0e12':'#fff';ctx.lineWidth=2;ctx.lineCap='round';ctx.lineJoin='round';
+  const doc=(x,y)=>{ctx.beginPath();ctx.roundRect(x-6,y-8,12,16,2);ctx.stroke()};
+  if(k==='in'){ctx.beginPath();ctx.roundRect(-10,-8,20,13,4);ctx.stroke();ctx.beginPath();ctx.moveTo(-4,5);ctx.lineTo(-7,10);ctx.lineTo(1,5);ctx.stroke()}
+  else if(k==='read'){doc(0,0);ctx.beginPath();ctx.moveTo(-3,-3);ctx.lineTo(3,-3);ctx.moveTo(-3,1);ctx.lineTo(3,1);ctx.moveTo(-3,5);ctx.lineTo(1,5);ctx.stroke()}
+  else if(k==='rag'){ctx.beginPath();ctx.arc(-2,-2,6.5,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(3,3);ctx.lineTo(9,9);ctx.stroke()}
+  else if(k==='tpl'){for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(-6,-6+i*6,1.6,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(-2,-6+i*6);ctx.lineTo(8,-6+i*6);ctx.stroke()}}
+  else if(k==='model'||k[0]==='m'){for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(-7+i*7,0,2.4,0,7);ctx.fill()}}
+  else if(k==='hum'){ctx.beginPath();ctx.arc(0,-5,4,0,7);ctx.stroke();ctx.beginPath();ctx.arc(0,9,8,Math.PI*1.1,Math.PI*1.9);ctx.stroke()}
+  else if(k==='gold'){ctx.beginPath();ctx.roundRect(-8,-9,13,16,2);ctx.stroke();ctx.beginPath();ctx.roundRect(-4,-5,13,16,2);ctx.fillStyle=on?LIME:'#1f3bff';ctx.fill();ctx.stroke()}
+  else if(k==='judge'){ctx.beginPath();ctx.moveTo(-7,0);ctx.lineTo(-2,5);ctx.lineTo(8,-6);ctx.stroke()}
+  ctx.restore();
+}
+function node(k,p,a,t){const on=a===1,hv=hov===k;
+  if(on&&!reduce){const g=(t*.0015)%1;ctx.strokeStyle=`rgba(214,255,61,${.5*(1-g)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,p.r+g*16,0,7);ctx.stroke()}
+  ctx.fillStyle=on?LIME:a?'rgba(30,50,200,1)':'rgba(13,22,130,.95)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();
+  ctx.strokeStyle=on?LIME:hv?'#fff':a?'rgba(214,255,61,.7)':'rgba(255,255,255,.55)';ctx.lineWidth=hv?2.4:1.5;ctx.stroke();icon(k,p,on)}
+const amb=[];let lastAmb=0;
+function ambient(t,E){if(reduce)return;if(t-lastAmb>280){amb.push({ed:E[Math.floor(Math.random()*E.length)],t0:t,d:1400+Math.random()*900});lastAmb=t}
+  for(let i=amb.length-1;i>=0;i--){const a=amb[i],p=(t-a.t0)/a.d;if(p>=1||!P[a.ed[0]]||!P[a.ed[1]]){amb.splice(i,1);continue}const q=bez(P[a.ed[0]],P[a.ed[1]],p);ctx.fillStyle=`rgba(255,255,255,${.45*Math.sin(p*Math.PI)})`;ctx.beginPath();ctx.arc(q.x,q.y,1.8,0,7);ctx.fill()}}
+function dot(q,r){ctx.fillStyle=LIME;ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.fill()}
+function draw(t){
+  ctx.clearRect(0,0,W,H);if(!R)return;
+  const M=MODES[mode],s=R.s,act={};
+  if(mode==='prod'){
+    const e=reduce?99:(t-R.t0)/1000/SPEED;let gate=0;
+    s.sp.forEach(x=>{const p=(e-x[2])/x[3];if(p>=0&&p<1){act[x[1]]=1;if(x[4])gate=1}else if(p>=1)act[x[1]]=Math.max(act[x[1]]||0,.35)});
+    act.in=e<.3?1:.35;
+    ctx.lineWidth=1.4;M.edges.forEach(([a,b])=>{const used=act[a]&&act[b];ctx.setLineDash(used?[]:[4,7]);ctx.lineDashOffset=reduce?0:-t*.02;ctx.strokeStyle=used?'rgba(214,255,61,.55)':'rgba(255,255,255,.2)';edge(P[a],P[b])});ctx.setLineDash([]);
+    ambient(t,M.edges);
+    if(!reduce)s.sp.forEach(x=>{if(x[4])return;const p=(e-x[2])/Math.min(.35,x[3]);if(p<0||p>=1)return;(M.prev[x[1]]||[]).filter(f=>act[f]).slice(0,2).forEach(f=>{const q=bez(P[f],P[x[1]],ease(p));dot(q,4);ctx.strokeStyle='rgba(214,255,61,.3)';ctx.lineWidth=6;ctx.beginPath();ctx.arc(q.x,q.y,8,0,7);ctx.stroke()})});
+    Object.keys(M.nodes).forEach(k=>node(k,P[k],act[k]||0,t));
+    if(gate&&!reduce){const p=P.hum,g=(t*.002)%1;ctx.strokeStyle=`rgba(255,255,255,${.7-.7*g})`;ctx.lineWidth=2;ctx.setLineDash([3,4]);ctx.beginPath();ctx.arc(p.x,p.y,p.r+8+g*6,0,7);ctx.stroke();ctx.setLineDash([])}
+    const rows=$('#spans').children;s.sp.forEach((x,i)=>{const p=cl((e-x[2])/x[3]),r=rows[i];if(!r)return;r.querySelector('i').style.width=(p*x[3]/s.T*100)+'%';r.classList.toggle('on',p>0&&p<1)});
+    if(!R.done)$('#tt').textContent=fmt(Math.min(Math.max(e,0),s.T))+' s';
+    const mx=s.sp.find(x=>x[1]==='model');if(e>mx[2]+mx[3]*.4&&!R.typed){R.typed=true;answer(false)}
+    if(e>s.T&&!R.done){R.done=true;finish();nextAt=t+(auto?5000:1e12)}
+  }else{
+    const e=reduce?99:(t-R.t0)/1000,ms=['m1','m2','m3'],win=ms[s.w],done=e>=ET;
+    ms.forEach(m=>act[m]=e<ET&&e>.2?1:.35);act.gold=e<1.6?1:.35;act.judge=e>1.3&&e<ET?1:.35;
+    if(done){act[win]=1}
+    ctx.lineWidth=1.4;M.edges.forEach(([a,b])=>{const used=!done||a===win||b===win;ctx.setLineDash(used?[]:[4,7]);ctx.lineDashOffset=reduce?0:-t*.02;ctx.strokeStyle=used?'rgba(214,255,61,.5)':'rgba(255,255,255,.18)';edge(P[a],P[b])});ctx.setLineDash([]);
+    if(!reduce&&!done)ms.forEach((m,i)=>{for(let j=0;j<9;j++){const p1=(e-.1-j*.16-i*.05)/.7;if(p1>=0&&p1<1)dot(bez(P.gold,P[m],ease(p1)),3);const p2=(e-1.2-j*.16-i*.05)/.7;if(p2>=0&&p2<1)dot(bez(P[m],P.judge,ease(p2)),3)}});
+    Object.keys(M.nodes).forEach(k=>node(k,P[k],act[k]||0,t));
+    if(done){const p=P[win];ctx.strokeStyle=LIME;ctx.lineWidth=3;ctx.beginPath();ctx.arc(p.x,p.y,p.r+7,0,7);ctx.stroke()}
+    const f=cl((e-1.6)/(ET-1.6-.2));document.querySelectorAll('#evrows .evr').forEach((r,j)=>{const q=s.r[j][1];if(!R.done){r.querySelector('i').style.width=(f*(q-60)/40*100)+'%';r.querySelector('.eq').textContent=f>0?Math.round(60+f*(q-60))+' %':'·'}});
+    if(done&&!R.done){R.done=true;finish();nextAt=t+(auto?6000:1e12)}
+  }
+}
+let vis=true,raf=0;
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!reduce&&!raf)raf=requestAnimationFrame(loop)}).observe(stage);
+function loop(t){raf=0;if(!vis||document.hidden)return;draw(t);if(R&&R.done&&auto&&t>nextAt){const k=ORDER.findIndex(o=>o[0]===R.m&&o[1]===R.i),n=ORDER[(k+1)%ORDER.length];start(n[0],n[1])}raf=requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&!reduce&&!raf)raf=requestAnimationFrame(loop)});
+chips();layout();start('prod',0);
+if(reduce)draw(performance.now());else raf=requestAnimationFrame(loop);
+
+
+/* entradas al hacer scroll: una vez, escalonadas por grupo */
+if(!reduce&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  const groups=['main section h2','.facts .fact','.qh .big','.rule','.case>*','.pt','.cell','.cols4>div','.nowc','.links a','.end p'];
+  groups.forEach(sel=>{let last=null,k=0;document.querySelectorAll(sel).forEach(el=>{if(el.parentElement!==last){last=el.parentElement;k=0}el.classList.add('rv');el.style.setProperty('--rd',(k++*90)+'ms')})});
+  const eh=$('.end h2');eh.innerHTML=eh.textContent.trim().split(/\s+/).map(w=>`<span class="w"><span>${esc(w)}</span></span>`).join(' ');
+  const rio2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rio2.unobserve(x.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv,.line,.end h2').forEach(el=>rio2.observe(el));
+}else{document.querySelectorAll('animateMotion').forEach(a=>a.remove())}
+/* iconos de las reglas: se animan al entrar en pantalla y al pasar el ratón */
+const rio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('play');rio.unobserve(x.target)}}),{threshold:.4});
+document.querySelectorAll('.rule').forEach(r=>{rio.observe(r);r.addEventListener('mouseenter',()=>{r.classList.remove('play');void r.offsetWidth;r.classList.add('play')})});
+
+/* tarjetas de proyectos: luz que sigue al cursor */
+document.querySelectorAll('.cell').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+
+
+}
+</script>
+</body>
+</html>
