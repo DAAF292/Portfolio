@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diego Andrés Afanador · Backend Java e IA aplicada</title>
-<meta name="description" content="Backend Java y soluciones de IA aplicada. Llevo la IA de la prueba de concepto a producción, con trazas, costes y evaluación.">
+<title>Diego Andrés Afanador · Backend Java &amp; AI Engineer</title>
+<meta name="description" content="Construyo sistemas de IA que se pueden medir. Backend Java para IA generativa en producción: LLM, RAG, trazabilidad, costes y evaluación de modelos.">
 <meta name="author" content="Diego Andrés Afanador">
 <meta name="theme-color" content="#1f3bff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://portfolio.daaf-lab.link/">
+<link rel="alternate" hreflang="es" href="https://portfolio.daaf-lab.link/">
+<link rel="alternate" hreflang="en" href="https://portfolio.daaf-lab.link/en">
+<link rel="alternate" hreflang="x-default" href="https://portfolio.daaf-lab.link/">
+<link rel="alternate" type="text/plain" href="https://portfolio.daaf-lab.link/llms.txt" title="llms.txt">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Diego Andrés Afanador · Backend Java e IA aplicada">
-<meta property="og:description" content="Backend Java y soluciones de IA aplicada. Llevo la IA de la prueba de concepto a producción, con trazas, costes y evaluación.">
-<meta property="og:image" content="https://portfolio.daaf-lab.link/og.png">
 <meta property="og:url" content="https://portfolio.daaf-lab.link/">
-<link rel="canonical" href="https://portfolio.daaf-lab.link/">
+<meta property="og:title" content="Diego Andrés Afanador · Backend Java &amp; AI Engineer">
+<meta property="og:description" content="Construyo sistemas de IA que se pueden medir. Backend Java para IA generativa en producción: LLM, RAG, trazabilidad, costes y evaluación de modelos.">
+<meta property="og:image" content="https://portfolio.daaf-lab.link/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -44,6 +48,7 @@ section{padding:clamp(56px,8vw,112px) 0}
 .hero::before{content:"";position:absolute;inset:-12%;animation:drift 22s ease-in-out infinite alternate;background:radial-gradient(60% 50% at 85% 0,rgba(255,255,255,.14),transparent 70%),radial-gradient(50% 60% at 0 100%,rgba(10,20,140,.5),transparent 70%);pointer-events:none}
 .bar{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:22px;padding-bottom:22px}
 .bar b{font-weight:600;letter-spacing:-.01em}
+.bar-r{display:flex;align-items:center;gap:22px}.lang{font:500 13px "Geist Mono",monospace;text-decoration:none;padding:4px 10px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}.lang:hover{background:#fff;color:var(--blue)}
 .bar nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
 .bar nav a{text-decoration:none;opacity:.85}
 .bar nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
@@ -142,12 +147,14 @@ section{padding:clamp(56px,8vw,112px) 0}
 .qh{margin-top:28px}.qh .big{margin-top:0}
 .que-h2{max-width:18em}
 /* cómo trabajo */
-.how{background:var(--card)}
-.rules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:40px}
-.rule{background:var(--bg);border-radius:16px;padding:20px 20px 22px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .25s ease,box-shadow .25s}
-.rule:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px var(--blueink)}
-.rule svg{width:64px;height:64px;display:block;margin-bottom:16px}
-.rule p{margin:0;font-size:15.5px;color:var(--soft)}
+.how{background:none}
+.rules{margin-top:36px;counter-reset:r}
+.rule{counter-increment:r;display:grid;grid-template-columns:3em 60px minmax(0,.9fr) minmax(0,1.3fr);column-gap:clamp(14px,2vw,28px);align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.rule::before{content:"0" counter(r);font:500 14px "Geist Mono",monospace;color:var(--soft)}
+.rule svg{width:60px;height:60px;display:block}
+.rule h3{margin:0;font-size:clamp(20px,1.9vw,24px);transition:color .2s}
+.rule:hover h3{color:var(--blueink)}
+.rule p{margin:0;font-size:16px;color:var(--soft)}
 .rule svg *{transform-box:view-box}
 .rule.play:nth-child(1) rect{transform-origin:6px 0;animation:grow .7s cubic-bezier(.2,.75,.2,1) both}
 .rule.play:nth-child(1) rect:nth-of-type(2){animation-delay:.12s}.rule.play:nth-child(1) rect:nth-of-type(3){animation-delay:.24s}.rule.play:nth-child(1) rect:nth-of-type(4){animation-delay:.36s}
@@ -198,24 +205,23 @@ section{padding:clamp(56px,8vw,112px) 0}
 .cell:hover::after{opacity:1}
 .tg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .org{font:12.5px "Geist Mono",monospace;color:#8f96a3}
-.c-sim .org{color:#c9d0ff}
+
 .c-doc svg,.c-form svg,.c-laia svg,.c-lab svg{max-width:440px}
 .st{align-self:flex-start;font:12.5px/1.8 "Geist Mono",monospace;padding:0 10px;border-radius:999px;white-space:nowrap}
 .st.dev,.st.prod{background:var(--lime);color:#0d0e12}
 .st.prod{background:#fff}
 .st.dis{background:#2a3bff;color:#fff}
 .st.plan{box-shadow:inset 0 0 0 1px #4a505c;color:#c9ced8}
-.c-sim{grid-column:span 4;grid-row:span 2;background:linear-gradient(160deg,#1f3bff,#14229c);box-shadow:none}
-.c-sim p{color:#dfe4ff}
+.c-sim{grid-column:span 4;grid-row:span 2;background:#16181f;box-shadow:inset 0 0 0 1px #262a33}
+.c-sim p{color:#a8afbb}
 .c-sim .st{background:rgba(255,255,255,.16);color:#fff}
 .dec{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:10px;color:#dfe4ff;font-size:15.5px}
 .dec li{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.08)}
 .dec b{color:#fff;font-weight:600}
-.c-doc,.c-form{grid-column:span 3}
-.c-sim,.c-ata{grid-column:span 6}
-.c-sim{grid-row:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;row-gap:10px;align-content:start}
-.c-sim>*{grid-column:1}
-.c-sim>.dec{grid-column:2;grid-row:1/span 5;margin:0;align-self:start}
+.c-doc,.c-form{grid-column:span 2}
+.c-ata{grid-column:span 6}.c-sim{grid-column:span 2}
+.c-sim{grid-row:auto}
+.subt ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.subt li{font:12.5px/1.8 "Geist Mono",monospace;padding:0 10px;border-radius:999px;background:#1d2029;box-shadow:inset 0 0 0 1px #363b47;color:#dfe3ea}.subt li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin-right:7px;vertical-align:1px}
 .ata{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
 .atp{border-radius:14px;padding:16px;background:#1d2029;box-shadow:inset 0 0 0 1px #2c303a}
 .atp.main{box-shadow:inset 0 0 0 1.5px var(--lime)}
@@ -226,7 +232,7 @@ section{padding:clamp(56px,8vw,112px) 0}
 .note-s{font-size:14px!important;color:#c9d0ff!important}
 
 /* stack y ahora */
-.cols4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px}
 .cols4 h3{font:500 14px "Geist Mono",monospace;color:var(--soft);border-top:1px solid var(--ink);padding-top:12px;margin-bottom:10px}
 .cols4 ul{list-style:none;margin:0;padding:0}
 .cols4 li{padding:5px 0;border-bottom:1px solid var(--line)}
@@ -239,18 +245,69 @@ section{padding:clamp(56px,8vw,112px) 0}
 .end{background:var(--blue);color:#fff;padding:clamp(64px,9vw,128px) 0 32px}
 .end h2{font-size:clamp(56px,10vw,150px);line-height:.9}
 .end p{max-width:36em;color:#e3e7ff;margin:22px 0 0;font-size:19px}
-.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid rgba(255,255,255,.4)}
-.links a,.links div{display:block;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.4);text-decoration:none;font-size:18px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;gap:0;margin-top:48px;border-top:1px solid rgba(255,255,255,.4)}
+.links a,.links div{display:block;overflow-wrap:anywhere;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.4);text-decoration:none;font-size:18px}
 .links a:hover{color:var(--lime)}
 .links span{display:block;font:13px "Geist Mono",monospace;color:#c9d0ff}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:56px;font-size:13.5px;color:#c9d0ff}
 
+
+/* hilo conductor: cada sección es un span de la traza */
+.kick{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:500 13px "Geist Mono",monospace;color:var(--soft)}
+.kick .kn{color:var(--blueink)}
+.kick i{width:72px;height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.kick i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--lime);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.75,.2,1) .15s}
+.js .kick i::after{transform:scaleX(0)}.js .kick.in i::after{transform:none}
+.proj .kick{color:#8f96a3}.proj .kick .kn{color:var(--lime)}.proj .kick i{background:#262a33}
+.end .kick{color:#c9d0ff;font-size:13px;margin:0 0 16px;max-width:none}.end .kick .kn{color:var(--lime)}.end .kick i{background:rgba(255,255,255,.2)}
+#como,#experiencia{padding-top:0}
+#como>.wrap>.kick,#experiencia>.wrap>.kick{border-top:1px solid var(--line);padding-top:clamp(48px,6vw,80px)}
+.tab .mb{display:none}
+/* simulador: cifras en lugar de párrafos */
+.qa span{display:block;font:12.5px "Geist Mono",monospace;color:var(--lime);margin-bottom:2px}
+.simr{grid-column:2!important;grid-row:1/span 7;display:grid;gap:14px;align-content:start}
+.sims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 0}
+.sims div{padding:10px 12px;border-radius:14px;background:#1d2029;box-shadow:inset 0 0 0 1px #2c303a}
+.sims dt{font:400 clamp(26px,2.4vw,32px)/1 "Instrument Serif",Georgia,serif;color:#fff}
+.sims div:first-child dt{color:var(--lime)}
+.sims dd{margin:4px 0 0;font-size:13px;line-height:1.4;color:#a8afbb}
+.c-sim .dec{gap:8px;font-size:14.5px}
+.c-sim .dec li{padding:0 0 0 16px;background:none;border-radius:0;position:relative;line-height:1.5}
+.c-sim .dec li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:2px;background:var(--lime)}
+/* herramientas: dónde se usa cada una */
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;font:13px "Geist Mono",monospace;color:var(--soft)}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.u{display:inline-flex;gap:4px;margin-left:10px;vertical-align:middle}
+.u i,.leg i{display:inline-block;width:10px;height:10px;border-radius:50%}
+i.a{background:var(--blueink)}i.t{background:var(--lime);box-shadow:inset 0 0 0 1.5px var(--ink)}i.s{box-shadow:inset 0 0 0 2px var(--soft)}i.f{border-radius:2px;transform:rotate(45deg) scale(.85);box-shadow:inset 0 0 0 2px var(--soft)}
+.cols4 li{display:flex;justify-content:space-between;align-items:center}
+.cols4{margin-top:24px}
+/* traza de la visita */
+.tp{position:fixed;right:18px;bottom:18px;z-index:40;font:12.5px "Geist Mono",monospace;color:#dfe3ea;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;pointer-events:none}
+.tp.on{opacity:1;transform:none;pointer-events:auto}
+.tpb{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 14px;border:0;border-radius:999px;background:rgba(13,14,18,.92);color:#fff;font:inherit;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.tpb .dt{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(214,255,61,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(214,255,61,0)}100%{box-shadow:0 0 0 0 rgba(214,255,61,0)}}
+.tpb b{font-weight:500;color:#9aa1ad;font-variant-numeric:tabular-nums}
+.tpw{position:absolute;right:0;bottom:46px;width:min(330px,calc(100vw - 36px));padding:14px;border-radius:14px;background:rgba(13,14,18,.95);box-shadow:0 10px 40px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.12);display:none}
+.tp.open .tpw{display:block}
+.tph{display:flex;justify-content:space-between;color:#9aa1ad;margin-bottom:10px}
+.tpr{display:grid;grid-template-columns:7.6em minmax(0,1fr) 3.2em;gap:8px;align-items:center;width:100%;padding:3px 0;border:0;background:none;color:#9aa1ad;font:inherit;text-align:left;cursor:pointer}
+.tpr .tr{position:relative;height:8px;border-radius:3px;background:rgba(255,255,255,.06)}
+.tpr .tr i{position:absolute;top:0;bottom:0;border-radius:3px;background:#5868ff}
+.tpr .sd{text-align:right;font-variant-numeric:tabular-nums}
+.tpr.cur{color:#fff}.tpr.cur .tr i{background:var(--lime)}
+.tpr:hover{color:#fff}
+.tpf{margin:10px 0 0;color:#6f7682;font-size:11.5px;line-height:1.45;font-family:Geist,system-ui,sans-serif}
+@media(max-width:719px){.tp{display:none}}
+@media(min-width:901px){.case .meta{position:sticky;top:28px;align-self:start}}
 @media(max-width:900px){
 .lead,.two,.case{grid-template-columns:minmax(0,1fr)}
 .res{grid-template-columns:minmax(0,1fr)}
 .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
 .c-sim,.c-ata{grid-column:span 2}.c-doc,.c-form{grid-column:span 1}
-.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.rule:last-child{grid-column:1/-1}
+.rule{grid-template-columns:2.6em 52px minmax(0,1fr)}.rule svg{width:52px;height:52px;grid-row:span 2}.rule p{grid-column:3}.rule::before{grid-row:span 2}
+.simr{grid-column:1!important;grid-row:auto}.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}.c-sim{display:flex}
 .line{grid-template-columns:minmax(0,1fr);gap:0;margin-left:2px}
 .line::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:var(--ink)}
 .pt{padding:0 0 18px 32px}
@@ -260,7 +317,7 @@ section{padding:clamp(56px,8vw,112px) 0}
 .evr{grid-template-columns:minmax(0,1fr) 3.4em 5.6em 3.4em;row-gap:6px}.evr .eb{grid-column:1/-1;order:5}.evr.evhd span:nth-child(2){display:none}
 body{font-size:16px}
 .bar nav{display:none}
-.stage{height:560px}
+
 .bento{grid-template-columns:minmax(0,1fr)}
 .c-sim,.c-doc,.c-form,.c-ata{grid-column:auto}
 .c-sim{display:flex}
@@ -269,10 +326,14 @@ body{font-size:16px}
 .cols4 ul{display:flex;flex-wrap:wrap;gap:6px}
 .cols4 li{border:0;padding:2px 10px;border-radius:999px;background:var(--card);font-size:14.5px}
 .now{grid-template-columns:minmax(0,1fr)}
-.rules{grid-template-columns:minmax(0,1fr);gap:10px}
-.rule{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:16px}
-.rule svg{width:44px;height:44px;grid-row:span 2;margin:0}
-.rule h3{margin-bottom:2px}
+.rule{grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:4px;padding:18px 0;align-items:start}
+.rule::before{display:none}
+.rule svg{width:40px;height:40px;grid-row:span 2}
+.rule h3{font-size:19px}.rule p{grid-column:2;font-size:15px}
+.tab .dk{display:none}.tab .mb{display:inline}.tab{padding:0 12px;font-size:13.5px}
+.stage{height:500px}
+.sims dt{font-size:26px}
+.cols4 li{display:inline-flex;gap:0}.u{margin-left:6px}
 .line{grid-template-columns:minmax(0,1fr);gap:0;margin-left:2px}
 .line::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:var(--ink)}
 .pt{padding:0 0 18px 32px}
@@ -305,19 +366,20 @@ body{font-size:16px}
 @media(max-width:900px){.js .line::before{transform-origin:center top;transform:scaleY(0)}.js .line.in::before{transform:none}}
 /* modo edición */
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Diego Andrés Afanador","jobTitle":"Backend Java & AI Engineer","description":"Construyo sistemas de IA que se pueden medir: backend Java para IA generativa en producción, con RAG, trazabilidad, costes y evaluación de modelos.","worksFor":{"@type":"Organization","name":"AXPE"},"knowsAbout":["Java","Spring Boot","IA generativa","LLM","RAG","Evaluación de modelos","LLM como juez","Kafka","PostgreSQL","Azure AI"],"sameAs":["https://www.linkedin.com/in/diego-andres-afanador-779925373","https://github.com/DAAF292"]}</script>
 </head>
 <body>
 <header class="hero" id="top">
-  <div class="wrap bar"><b>Diego Andrés Afanador</b><nav aria-label="Secciones"><a href="#que-hago">Qué hago</a><a href="#como">Cómo trabajo</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav></div>
+  <div class="wrap bar"><b>Diego Andrés Afanador</b><div class="bar-r"><nav aria-label="Secciones"><a href="#que-hago">Qué hago</a><a href="#como">Cómo trabajo</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav><a class="lang" href="en.html" hreflang="en" lang="en">EN</a></div></div>
   <div class="wrap lead">
     <h1>Construyo sistemas de IA que se pueden medir.</h1>
-    <div class="who"><div class="me"><img class="av" src="foto.jpg" alt="Foto de Diego Andrés Afanador" width="72" height="72"><strong>Backend Java · Soluciones de IA aplicada</strong></div><span class="wt">Java 21 y Spring Boot. IA en producción para el sector público desde 2025.</span>
+    <div class="who"><div class="me"><img class="av" src="foto.jpg" alt="Foto de Diego Andrés Afanador" width="72" height="72"><strong>Backend Java &amp; AI Engineer · LLM, RAG y evaluación de modelos</strong></div><span class="wt">Java 21 y Spring Boot. IA en producción para el sector público desde 2025.</span>
       <div class="cta"><a class="btn lime" href="#proyectos">Ver proyectos</a><a class="btn" href="#contacto">Contactar</a></div>
     </div>
   </div>
   <div class="wrap">
     <div class="pipe" id="pipe">
-      <div class="ph"><div class="tabs" role="tablist" aria-label="Vista de la demo"><button type="button" class="tab" role="tab" data-m="prod" aria-selected="true">En producción</button><button type="button" class="tab" role="tab" data-m="eval" aria-selected="false">Antes: elegir el modelo</button></div><span class="mono" id="phd"></span></div>
+      <div class="ph"><div class="tabs" role="tablist" aria-label="Vista de la demo"><button type="button" class="tab" role="tab" data-m="prod" aria-selected="true">En producción</button><button type="button" class="tab" role="tab" data-m="eval" aria-selected="false"><span class="dk">Antes: e</span><span class="mb">E</span>legir el modelo</button></div><span class="mono" id="phd"></span></div>
       <div class="qs" id="qs" role="group" aria-label="Ejemplos"></div>
       <div class="stage" id="stage"><canvas id="cv" aria-hidden="true"></canvas></div>
       <div class="cap" id="cap" aria-live="polite">Toca o pasa el ratón por cada pieza para ver qué decido en ella.</div>
@@ -345,7 +407,8 @@ body{font-size:16px}
 <main>
 <section id="que-hago">
   <div class="wrap">
-  <h2 class="que-h2">Llevo la IA de la prueba de concepto a producción, con trazas, costes y evaluación.</h2>
+  <p class="kick" aria-hidden="true"><span class="kn">01</span><span class="kt">qué hago</span><i></i></p>
+    <h2 class="que-h2">Llevo la IA de la prueba de concepto a producción, con trazas, costes y evaluación.</h2>
   <div class="two qh">
     <div>
       <p class="big">Una demo con un modelo de lenguaje se hace en una tarde. Que funcione cada día, que se pueda auditar, que no se dispare la factura y que sepamos si responde bien es otro trabajo. Ese es el mío: el backend que integra y sostiene la IA.</p>
@@ -353,7 +416,7 @@ body{font-size:16px}
     <dl class="facts">
       <div class="fact"><dt>ahora</dt><dd><b>AXPE</b>, desde 2025: IA en producción para el sector público.</dd></div>
       <div class="fact"><dt>especialidad</dt><dd>Backend Java para sistemas con LLM: agentes, RAG y evaluación.</dd></div>
-      <div class="fact"><dt>busco</dt><dd>Equipo donde la IA sea producto, híbrido cerca de Laredo.</dd></div>
+      <div class="fact"><dt>fuera del trabajo</dt><dd>Robótica e impresión 3D: me gusta cacharrear y montar prototipos.</dd></div>
     </dl>
   </div>
   </div>
@@ -361,10 +424,11 @@ body{font-size:16px}
 
 <section class="how" id="como">
   <div class="wrap">
+    <p class="kick" aria-hidden="true"><span class="kn">02</span><span class="kt">cómo trabajo</span><i></i></p>
     <h2>Cinco reglas que aplico en cada sistema.</h2>
     <div class="rules">
       <article class="rule"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="30" height="7" rx="3" fill="var(--blueink)"/><rect x="18" y="22" width="22" height="7" rx="3" fill="var(--blueink)" opacity=".7"/><rect x="26" y="34" width="30" height="7" rx="3" fill="var(--lime)"/><rect x="14" y="46" width="16" height="7" rx="3" fill="var(--blueink)" opacity=".45"/><path d="M4 6v52" stroke="currentColor" stroke-width="2"/></svg><h3>Todo deja rastro</h3><p>Cada llamada a un modelo se guarda: entrada, salida, modelo, tiempo y coste. Sin eso no se puede depurar ni auditar.</p></article>
-      <article class="rule"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="34" r="24" fill="none" stroke="var(--blueink)" stroke-width="3"/><circle cx="30" cy="34" r="14" fill="none" stroke="var(--blueink)" stroke-width="3" opacity=".6"/><circle cx="30" cy="34" r="5" fill="var(--lime)" stroke="currentColor" stroke-width="2"/><path d="M40 8l6 6 12-12" stroke="currentColor" stroke-width="3" fill="none" transform="translate(0 6)"/></svg><h3>Si no se mide, no funciona</h3><p>Casos de referencia revisados por personas y un juez LLM calibrado. Cada cambio se compara con el anterior.</p></article>
+      <article class="rule"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="34" r="24" fill="none" stroke="var(--blueink)" stroke-width="3"/><circle cx="30" cy="34" r="14" fill="none" stroke="var(--blueink)" stroke-width="3" opacity=".6"/><circle cx="30" cy="34" r="5" fill="var(--lime)" stroke="currentColor" stroke-width="2"/><path d="M40 8l6 6 12-12" stroke="currentColor" stroke-width="3" fill="none" transform="translate(0 6)"/></svg><h3>Si no se mide, no funciona</h3><p>Casos de referencia revisados por personas y un modelo frontera como juez. Cada cambio se compara con el anterior, buscando el máximo determinismo posible.</p></article>
       <article class="rule"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 46a24 24 0 0 1 48 0" fill="none" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><path d="M8 46a24 24 0 0 1 30-23" fill="none" stroke="var(--blueink)" stroke-width="8" stroke-linecap="round"/><path d="M32 46l12-16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="46" r="5" fill="var(--lime)" stroke="currentColor" stroke-width="2"/></svg><h3>El coste es un requisito</h3><p>El modelo adecuado para cada tarea, no el más grande. El coste por respuesta se conoce antes de salir a producción.</p></article>
       <article class="rule"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="8" height="42" rx="2" fill="var(--blueink)"/><rect x="46" y="14" width="8" height="42" rx="2" fill="var(--blueink)"/><path d="M18 30h28" stroke="currentColor" stroke-width="3" stroke-dasharray="4 4"/><circle cx="32" cy="16" r="7" fill="var(--lime)" stroke="currentColor" stroke-width="2"/><path d="M4 44h56" stroke="currentColor" stroke-width="3"/><path d="M52 40l6 4-6 4" stroke="currentColor" stroke-width="3" fill="none"/></svg><h3>Una persona aprueba lo que escribe</h3><p>La IA lee y propone; lo que cambia datos pasa por confirmación humana y queda en un registro de auditoría.</p></article>
       <article class="rule"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="32" cy="11" r="7" fill="var(--blueink)"/><circle cx="53" cy="32" r="7" fill="var(--blueink)" opacity=".75"/><circle cx="32" cy="53" r="7" fill="var(--blueink)" opacity=".55"/><circle cx="11" cy="32" r="7" fill="var(--blueink)" opacity=".35"/><circle cx="32" cy="32" r="6" fill="var(--lime)" stroke="currentColor" stroke-width="2"/></svg><h3>Agentes con roles claros</h3><p>Uno planifica, otro implementa, otro revisa, otro prueba. Yo decido y corrijo el rumbo. Así desarrollo mis proyectos.</p></article>
@@ -374,20 +438,21 @@ body{font-size:16px}
 
 <section id="experiencia">
   <div class="wrap">
+    <p class="kick" aria-hidden="true"><span class="kn">03</span><span class="kt">experiencia</span><i></i></p>
     <h2>IA en producción para el sector público.</h2>
     <div class="case">
       <div class="meta">
         <p><b>AXPE</b></p>
         <p class="mono">marzo de 2025 · hoy</p>
         <p class="mono">prácticas y, desde junio de 2025, en plantilla</p>
-        <div class="tagrow"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">PostgreSQL</span><span class="tag">Azure AI</span><span class="tag">n8n</span><span class="tag">Keycloak</span></div>
+        <div class="tagrow"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">PostgreSQL</span><span class="tag">Azure AI</span><span class="tag">n8n</span><span class="tag">Jenkins</span><span class="tag">Keycloak</span></div>
       </div>
       <div class="blocks">
         <div><h3>El problema</h3><p>Llevar modelos de IA a servicios públicos reales: que respondan bien, que se puedan auditar y que su coste esté controlado.</p></div>
         <div><h3>Mi papel</h3><p>Responsable técnico de una plataforma de IA pensada para adaptarse a procesos distintos sin reescribirla. Sobre ella han salido varios productos, que cuento más abajo.</p></div>
         <div><h3>Lo que hice</h3><ul>
           <li>La persistencia y la trazabilidad, incluido el coste de cada llamada a modelos.</li>
-          <li>Un sistema de evaluación de LLM, con casos de referencia y un modelo de primer nivel como juez, para elegir el modelo adecuado para cada tarea.</li>
+          <li>Un benchmark propio para elegir modelo en cada subtarea (extraer valores, clasificar documentos, evaluar condiciones, validar tipos de datos): casos de referencia con variaciones, un modelo frontera externo como juez y, como criterio, el menor coste sin perder calidad y el máximo determinismo posible.</li>
           <li>Un asistente técnico para rellenar formularios administrativos complejos.</li>
           <li>Una prueba de concepto de RAG sobre normativas y legislación.</li>
         </ul></div>
@@ -398,7 +463,7 @@ body{font-size:16px}
       <div class="pt"><b>2025</b>Técnico superior en Desarrollo de Aplicaciones Web</div>
       <div class="pt"><b>mar 2025</b>Prácticas en AXPE</div>
       <div class="pt"><b>jun 2025</b>En plantilla: IA en producción</div>
-      <div class="pt cur"><b>2026</b>AtalaIA y el simulador, proyectos propios.</div>
+      <div class="pt cur"><b>2026</b>El simulador, mi laboratorio de desarrollo con agentes.</div>
       <div class="pt fut"><b>abr 2027</b>Fin de la especialización en IA y Big Data</div>
     </div>
   </div>
@@ -406,32 +471,22 @@ body{font-size:16px}
 
 <section class="proj" id="proyectos">
   <div class="wrap">
+    <p class="kick" aria-hidden="true"><span class="kn">04</span><span class="kt">proyectos</span><i></i></p>
     <h2>Lo que he construido.</h2>
-    <p class="intro">Cada pieza resuelve un problema distinto. Las del ámbito laboral funcionan en el sector público y su código es privado; las personales están en desarrollo y, por ahora, tampoco son públicas. Aquí cuento qué hacen y cómo las pensé.</p>
+    <p class="intro">Cada pieza resuelve un problema distinto. Las dos primeras funcionan en el sector público y su código es privado; el simulador es mi proyecto personal y tampoco es público. Aquí cuento qué hacen y cómo las pensé.</p>
     <div class="bento">
       <article class="cell c-doc"><div class="tg"><span class="st prod">trabajo</span><span class="org">AXPE · en producción</span></div><h3>Plataforma de análisis documental</h3><p>Revisa la documentación que llega con cada solicitud y propone una decisión explicada. Se configura con plantillas para servir a procesos distintos sin tocar código.</p>
+        <div class="subt"><span class="org">cada subtarea, con el modelo que gana el benchmark</span><ul><li>extraer valores</li><li>clasificar documentos</li><li>evaluar condiciones</li><li>validar tipos</li></ul></div>
         <svg viewBox="0 0 360 70" aria-hidden="true"><g fill="#1d2029" stroke="#363b47"><rect x="4" y="10" width="40" height="50" rx="5"/><rect x="14" y="4" width="40" height="50" rx="5"/></g><g fill="#363b47"><rect x="22" y="16" width="24" height="4" rx="2"/><rect x="22" y="26" width="18" height="4" rx="2"/><rect x="22" y="36" width="22" height="4" rx="2"/></g><path d="M66 32h70" stroke="#4a505c" stroke-width="2" stroke-dasharray="4 5"/><rect x="142" y="12" width="88" height="40" rx="10" fill="#2a3bff"/><text x="186" y="37" text-anchor="middle" font-family="Geist Mono,monospace" font-size="12" fill="#fff">plantilla</text><path d="M236 32h52" stroke="#4a505c" stroke-width="2" stroke-dasharray="4 5"/><circle cx="314" cy="32" r="20" fill="#d6ff3d"/><path d="M305 32l6 6 12-12" stroke="#0d0e12" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
       </article>
       <article class="cell c-form"><div class="tg"><span class="st prod">trabajo</span><span class="org">AXPE · sector público</span></div><h3>Asistente de formularios</h3><p>Un asistente técnico que propone al usuario posibles valores para un formulario tras analizar documentación compleja o legislativa.</p>
         <svg viewBox="0 0 360 70" aria-hidden="true"><g fill="#1d2029" stroke="#363b47"><rect x="4" y="8" width="44" height="56" rx="5"/></g><g fill="#363b47"><rect x="12" y="18" width="28" height="4" rx="2"/><rect x="12" y="28" width="22" height="4" rx="2"/><rect x="12" y="38" width="26" height="4" rx="2"/><rect x="12" y="48" width="18" height="4" rx="2"/></g><path d="M62 36h60" stroke="#4a505c" stroke-width="2" stroke-dasharray="4 5"/><rect x="128" y="20" width="36" height="32" rx="8" fill="#2a3bff"/><circle cx="140" cy="36" r="2.4" fill="#fff"/><circle cx="146" cy="36" r="2.4" fill="#fff"/><circle cx="152" cy="36" r="2.4" fill="#fff"/><path d="M170 36h44" stroke="#4a505c" stroke-width="2" stroke-dasharray="4 5"/><g fill="#1d2029" stroke="#363b47"><rect x="222" y="4" width="134" height="18" rx="4"/><rect x="222" y="26" width="134" height="18" rx="4"/><rect x="222" y="48" width="134" height="18" rx="4"/></g><g fill="none" stroke="#d6ff3d" stroke-dasharray="3 3"><rect x="226" y="8" width="70" height="10" rx="3"/><rect x="226" y="30" width="92" height="10" rx="3"/></g><g fill="#d6ff3d"><rect x="230" y="11" width="56" height="4" rx="2"/><rect x="230" y="33" width="74" height="4" rx="2"/></g><rect x="230" y="55" width="40" height="4" rx="2" fill="#4a505c"/></svg>
       </article>
-      <article class="cell c-sim"><div class="tg"><span class="st">personal</span><span class="org">banco de pruebas · privado</span></div><h3>Un simulador de mundo como laboratorio</h3><p>Mi proyecto personal más grande, con algo de videojuego en desarrollo. Nació para probar cómo se desarrolla software hoy cuando los cimientos son la IA, y sigue siendo mi banco de pruebas para sistemas, enfoques y tecnologías. En el trabajo escribo Java; aquí el código lo escribe un equipo de agentes y yo lo dirijo: leo y audito el código, decido estrategias y tecnologías, cambio lo que no me convence y marco el rumbo. Desde agosto de 2026, más de 6.000 commits y unos 690 encargos.</p>
-        <ul class="dec">
-          <li><b>Desarrollo agéntico con roles fijos.</b> Uno planifica, otro implementa, otro revisa y otro prueba. El revisor auditó 618 entregas y rechazó el 5,5 %.</li>
-          <li><b>Decisiones probadas y descartadas.</b> Un pipeline con varios modelos a través de OpenRouter, retirado en octubre, y un almacén columnar con DuckDB para acelerar la lectura de datos del motor, que planteamos y descartamos.</li>
-          <li><b>Skills generadas para el propio equipo</b> y goldens de trayectoria determinista que avisan cuando un cambio altera la simulación.</li>
-          <li><b>Rendimiento medido, no supuesto.</b> El motor procesa un 22 % más de ciclos por segundo, el estado completo que recibe el visor bajó de 3,4 MB a 350 KB comprimido y cada actualización, de 200 KB a 4,8 KB.</li>
-        </ul>
+      <article class="cell c-sim"><div class="tg"><span class="st">personal</span><span class="org">laboratorio · privado</span></div><h3>Un simulador como laboratorio</h3>
+        <div class="qa"><span>qué es</span><p>Un simulador de mundo, con algo de videojuego, que construye un equipo de agentes de IA. Yo no escribo el código: lo dirijo, audito cada cambio y decido estrategia y tecnologías.</p></div>
+        <div class="qa"><span>qué aporta</span><p>Un banco de pruebas para comprobar qué funciona al desarrollar con agentes: roles, revisión y medición.</p></div>
+        <dl class="sims"><div><dt>+6.000</dt><dd>commits desde agosto de 2026</dd></div><div><dt>5,5 %</dt><dd>de 618 entregas, rechazadas en revisión</dd></div></dl>
         <svg viewBox="0 0 520 96" aria-label="Ciclo del equipo de agentes: planifica, implementa, revisa, prueba y vuelta a empezar" role="img"><circle class="trav" r="4.5" fill="#d6ff3d"><animateMotion dur="6s" repeatCount="indefinite" path="M110 38H412M464 58V78H58V60" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><g font-family="Geist Mono,monospace" font-size="12.5" text-anchor="middle"><rect x="6" y="18" width="104" height="40" rx="20" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><text x="58" y="43" fill="#fff">planifica</text><rect x="142" y="18" width="104" height="40" rx="20" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><text x="194" y="43" fill="#fff">implementa</text><rect x="278" y="18" width="104" height="40" rx="20" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><text x="330" y="43" fill="#fff">revisa</text><rect x="414" y="18" width="100" height="40" rx="20" fill="#d6ff3d"/><text x="464" y="43" fill="#0d0e12">prueba</text></g><g stroke="rgba(255,255,255,.6)" stroke-width="2" fill="none"><path d="M110 38h30"/><path d="M246 38h30"/><path d="M382 38h30"/><path d="M464 58v20H58V60" stroke-dasharray="4 5"/><path d="M52 66l6-7 6 7"/></g></svg>
-        <p class="note-s">El código no es público. Aquí cuento cómo lo dirijo; el detalle, en una entrevista.</p>
-      </article>
-      <article class="cell c-ata"><div class="tg"><span class="st dev">personal</span><span class="org">AtalaIA · privado</span></div><h3>AtalaIA, mis herramientas de IA</h3><p>Herramientas de IA para mi día a día, construidas con el mismo método que aplico en el trabajo. Código y documentación en inglés; el plan es publicarlas con sus resultados de evaluación a lo largo de 2027.</p>
-        <div class="ata">
-          <div class="atp main"><span class="org">en desarrollo</span><h4>RAG con fuentes</h4><p>Java, Spring AI y pgvector. Cita sus fuentes, registra el coste de cada llamada y se ofrece a otros agentes como herramienta MCP de solo lectura.</p></div>
-          <div class="atp"><span class="org">en diseño</span><h4>Evaluación</h4><p>Casos de referencia revisados por una persona y versionados. Compara modelos y versiones en calidad y coste para elegir el adecuado en cada tarea.</p></div>
-          <div class="atp"><span class="org">planificado</span><h4>laIA</h4><p>Un agente personal que consulta el RAG, con permisos escritos en código y confirmación humana antes de cambiar nada.</p></div>
-        </div>
-        <p class="note-s">Todo corre en un servidor propio, accesible solo por VPN, donde pruebo despliegue, observabilidad y límites de coste.</p>
       </article>
     </div>
   </div>
@@ -439,15 +494,18 @@ body{font-size:16px}
 
 <section id="stack">
   <div class="wrap">
+    <p class="kick" aria-hidden="true"><span class="kn">05</span><span class="kt">herramientas</span><i></i></p>
     <h2>Herramientas que uso de verdad.</h2>
+    <p class="leg"><span>dónde lo uso:</span><span><i class="a"></i>AXPE</span><span><i class="t"></i>RAG propio</span><span><i class="s"></i>simulador</span><span><i class="f"></i>especialización</span></p>
     <div class="cols4">
-      <div><h3>backend</h3><ul><li>Java 21</li><li>Spring Boot</li><li>Hibernate</li><li>Kafka</li><li>Keycloak y JWT</li></ul></div>
-      <div><h3>ia</h3><ul><li>Azure AI Foundry</li><li>Document Intelligence</li><li>Spring AI</li><li>RAG y MCP</li><li>LLM como juez</li></ul></div>
-      <div><h3>datos y más</h3><ul><li>PostgreSQL y pgvector</li><li>Docker</li><li>n8n</li><li>Python y FastAPI</li><li>Angular</li></ul></div>
+      <div><h3>backend</h3><ul><li>Java<span class="u" title="AXPE, RAG propio" aria-label="usado en AXPE y en mi RAG propio"><i class="a"></i><i class="t"></i></span></li><li>Spring Boot<span class="u" title="AXPE, RAG propio" aria-label="usado en AXPE y en mi RAG propio"><i class="a"></i><i class="t"></i></span></li><li>Hibernate<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li><li>Kafka<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li><li>Keycloak y JWT<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li></ul></div>
+      <div><h3>ia</h3><ul><li>Azure AI Foundry<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li><li>Document Intelligence<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li><li>Spring AI<span class="u" title="RAG propio" aria-label="usado en mi RAG propio"><i class="t"></i></span></li><li>RAG<span class="u" title="AXPE, RAG propio" aria-label="usado en AXPE y en mi RAG propio"><i class="a"></i><i class="t"></i></span></li><li>MCP<span class="u" title="RAG propio" aria-label="usado en mi RAG propio"><i class="t"></i></span></li><li>LLM como juez<span class="u" title="AXPE, RAG propio" aria-label="usado en AXPE y en mi RAG propio"><i class="a"></i><i class="t"></i></span></li><li>Equipos de agentes<span class="u" title="simulador" aria-label="usado en simulador"><i class="s"></i></span></li></ul></div>
+      <div><h3>datos y despliegue</h3><ul><li>PostgreSQL<span class="u" title="AXPE, RAG propio" aria-label="usado en AXPE y en mi RAG propio"><i class="a"></i><i class="t"></i></span></li><li>pgvector<span class="u" title="RAG propio" aria-label="usado en mi RAG propio"><i class="t"></i></span></li><li>Docker<span class="u" title="AXPE, RAG propio" aria-label="usado en AXPE y en mi RAG propio"><i class="a"></i><i class="t"></i></span></li><li>Jenkins y Azure<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li><li>n8n<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li><li>Python<span class="u" title="simulador" aria-label="usado en simulador"><i class="s"></i></span></li><li>FastAPI<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li><li>Angular<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li></ul></div>
+      <div><h3>formación ia y big data</h3><ul><li>Agentes en Python<span class="u" title="especialización" aria-label="visto en la especialización"><i class="f"></i></span></li><li>Modelos predictivos<span class="u" title="especialización" aria-label="visto en la especialización"><i class="f"></i></span></li><li>Visión artificial<span class="u" title="especialización" aria-label="visto en la especialización"><i class="f"></i></span></li><li>IA en robótica<span class="u" title="especialización" aria-label="visto en la especialización"><i class="f"></i></span></li><li>Big data: Spark y Pentaho<span class="u" title="especialización" aria-label="visto en la especialización"><i class="f"></i></span></li><li>AWS y TensorFlow<span class="u" title="especialización" aria-label="visto en la especialización"><i class="f"></i></span></li></ul></div>
     </div>
     <div class="now">
-      <div class="nowc"><b>construyendo</b><p>El primer hito de AtalaIA · RAG, con su evaluación desde el primer día.</p></div>
-      <div class="nowc"><b>mejorando</b><p>Inglés, hoy en nivel B1. El código y la documentación de mis proyectos ya van en inglés.</p></div>
+      <div class="nowc"><b>construyendo</b><p>Un RAG propio con Java, Spring AI y pgvector que cita sus fuentes, con su evaluación desde el primer día.</p></div>
+      <div class="nowc"><b>mejorando</b><p>Inglés: nivel A2-B1, con lectura técnica fluida. El código y la documentación de mis proyectos van en inglés.</p></div>
     </div>
   </div>
 </section>
@@ -455,9 +513,11 @@ body{font-size:16px}
 
 <footer class="end" id="contacto">
   <div class="wrap">
+    <p class="kick" aria-hidden="true"><span class="kn">06</span><span class="kt">contacto</span><i></i></p>
     <h2>Hablemos.</h2>
-    <p>Mi trabajo empieza por entender el proceso y ver dónde aporta valor real la IA; después, llevo ese valor a producción. Si buscas a alguien que trabaje así, escríbeme.</p>
+    <p>Mi trabajo empieza por entender el proceso y ver dónde aporta valor real la IA; después, llevo ese valor a producción. Si quieres hablar de un proyecto o de cómo llevar la IA a producción, escríbeme.</p>
     <div class="links">
+      <a href="mailto:diego.andres.afa@gmail.com"><span>correo</span>diego.andres.afa@gmail.com</a>
       <a href="https://www.linkedin.com/in/diego-andres-afanador-779925373"><span>linkedin</span>diego-andres-afanador</a>
       <a href="https://github.com/DAAF292"><span>github</span>DAAF292</a>
     </div>
@@ -500,9 +560,9 @@ const MODES={
   ]},
  eval:{head:'antes de producción: qué modelo hace mejor cada tarea',
   nodes:{gold:{t:'Casos',s:'referencia'},m1:{t:'Grande',s:'candidato'},m2:{t:'Mediano',s:'candidato'},m3:{t:'Pequeño',s:'candidato'},judge:{t:'Juez',s:'calibrado'}},
-  desc:{gold:'Casos reales anonimizados con su respuesta correcta, revisados por personas y versionados.',
+  desc:{gold:'Casos de referencia con su respuesta correcta y variaciones del flujo, revisados por personas y versionados.',
    m1:'Cada candidato resuelve los mismos casos con el mismo prompt. Se anotan coste y tiempo.',m2:'Cada candidato resuelve los mismos casos con el mismo prompt. Se anotan coste y tiempo.',m3:'Cada candidato resuelve los mismos casos con el mismo prompt. Se anotan coste y tiempo.',
-   judge:'Un juez LLM puntúa cada respuesta frente a la de referencia. Se calibra comparando sus notas con las de personas.'},
+   judge:'Un modelo frontera externo puntúa cada respuesta frente a la de referencia. Gana el modelo más barato que pasa el mínimo, y se prefiere el que responde igual ante la misma entrada.'},
   L:{h:{gold:[.08,.5],m1:[.47,.2],m2:[.47,.5],m3:[.47,.8],judge:[.86,.5]},v:{gold:[.5,.1],m1:[.18,.46],m2:[.5,.46],m3:[.82,.46],judge:[.5,.82]}},
   col:['m1','m2','m3'],
   edges:[['gold','m1'],['gold','m2'],['gold','m3'],['m1','judge'],['m2','judge'],['m3','judge']],
@@ -628,7 +688,7 @@ if(!reduce&&'IntersectionObserver' in window){
   groups.forEach(sel=>{let last=null,k=0;document.querySelectorAll(sel).forEach(el=>{if(el.parentElement!==last){last=el.parentElement;k=0}el.classList.add('rv');el.style.setProperty('--rd',(k++*90)+'ms')})});
   const eh=$('.end h2');eh.innerHTML=eh.textContent.trim().split(/\s+/).map(w=>`<span class="w"><span>${esc(w)}</span></span>`).join(' ');
   const rio2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rio2.unobserve(x.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('.rv,.line,.end h2').forEach(el=>rio2.observe(el));
+  document.querySelectorAll('.rv,.line,.end h2,.kick').forEach(el=>rio2.observe(el));
 }else{document.querySelectorAll('animateMotion').forEach(a=>a.remove())}
 /* iconos de las reglas: se animan al entrar en pantalla y al pasar el ratón */
 const rio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('play');rio.unobserve(x.target)}}),{threshold:.4});
@@ -636,6 +696,28 @@ document.querySelectorAll('.rule').forEach(r=>{rio.observe(r);r.addEventListener
 
 /* tarjetas de proyectos: luz que sigue al cursor */
 document.querySelectorAll('.cell').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+
+/* traza de esta visita: cada sección es un span; el tiempo se mide en el navegador y no se envía */
+(()=>{
+  const S=[['top','portada'],['que-hago','qué hago'],['como','cómo trabajo'],['experiencia','experiencia'],['proyectos','proyectos'],['stack','herramientas'],['contacto','contacto']].map(([id,n])=>({id,n,el:document.getElementById(id),t:0})).filter(x=>x.el);
+  const tp=document.createElement('aside');tp.className='tp';tp.setAttribute('aria-label','Traza de esta visita');
+  tp.innerHTML=`<div class="tpw" id="tpw"><div class="tph"><span>traza de esta visita</span><span>${S.length} spans</span></div>${S.map((x,i)=>`<button type="button" class="tpr" data-i="${i}"><span>${esc(x.n)}</span><span class="tr"><i></i></span><span class="sd">0 s</span></button>`).join('')}<p class="tpf">Cada sección es un span: su barra marca dónde está en la página y el tiempo es el que llevas en ella. Se mide en tu navegador y no se envía a ningún sitio.</p></div><button type="button" class="tpb" aria-expanded="false" aria-controls="tpw"><span class="dt"></span><span class="tpn">portada</span><b class="tpt">00:00</b></button>`;
+  document.body.append(tp);
+  const rows=[...tp.querySelectorAll('.tpr')],btn=tp.querySelector('.tpb'),nm=tp.querySelector('.tpn'),tt=tp.querySelector('.tpt');
+  let cur=0,total=0;const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+  const geo=()=>{const H=document.documentElement.scrollHeight;S.forEach((x,i)=>{const r=x.el.getBoundingClientRect(),top=r.top+scrollY;const b=rows[i].querySelector('i');b.style.left=(top/H*100)+'%';b.style.width=Math.max(2,r.height/H*100)+'%'})};
+  const pick=()=>{const y=innerHeight*.45;let k=0;S.forEach((x,i)=>{if(x.el.getBoundingClientRect().top<=y)k=i});if(k!==cur){cur=k}nm.textContent=S[cur].n;rows.forEach((r,i)=>r.classList.toggle('cur',i===cur));tp.classList.toggle('on',scrollY>innerHeight*.5)};
+  const paint=()=>{tt.textContent=fmt(total);rows.forEach((r,i)=>r.querySelector('.sd').textContent=S[i].t+' s')};
+  setInterval(()=>{if(document.hidden)return;total++;S[cur].t++;paint()},1000);
+  addEventListener('scroll',pick,{passive:true});addEventListener('resize',()=>{geo();pick()});new ResizeObserver(geo).observe(document.body);
+  const set=o=>{tp.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o))};
+  btn.addEventListener('click',()=>set(!tp.classList.contains('open')));
+  tp.addEventListener('mouseenter',()=>matchMedia('(hover:hover)').matches&&set(true));tp.addEventListener('mouseleave',()=>matchMedia('(hover:hover)').matches&&set(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+  rows.forEach((r,i)=>r.addEventListener('click',()=>{S[i].el.scrollIntoView({behavior:reduce?'auto':'smooth'});set(false)}));
+  geo();pick();paint();
+})();
+
 
 
 }

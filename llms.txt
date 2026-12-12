@@ -1,0 +1,30 @@
+# Diego Andrés Afanador
+
+> Backend Java & AI Engineer. Construyo sistemas de IA que se pueden medir: backend Java para IA generativa en producción, con RAG, trazabilidad, costes y evaluación de modelos.
+
+## Quién soy
+- Trabajo en AXPE desde 2025 llevando IA a producción para el sector público (Java 21, Spring Boot, Kafka, PostgreSQL, Azure AI; despliegues en Azure con Jenkins).
+- Responsable técnico de una plataforma de IA que se adapta a procesos distintos sin reescribirla; sobre ella han salido una plataforma de análisis documental y un asistente de formularios.
+- Diseñé la persistencia y la trazabilidad (incluido el coste de cada llamada a modelos) y un benchmark propio para elegir modelo en cada subtarea (extraer valores, clasificar documentos, evaluar condiciones, validar tipos de datos), con casos de referencia y un modelo frontera externo como juez; el criterio es el menor coste sin perder calidad y el máximo determinismo posible.
+- Proyecto personal: un simulador de mundo que construye un equipo de agentes de IA; yo lo dirijo y audito, no escribo el código.
+- Formación: Técnico superior en DAW (2025); especialización (máster de FP) en IA y Big Data, hasta abril de 2027.
+- Fuera del trabajo: robótica e impresión 3D.
+- Inglés: A2-B1, con lectura técnica fluida.
+
+## Cómo trabajo
+- Todo deja rastro: cada llamada a un modelo se guarda con entrada, salida, modelo, tiempo y coste.
+- Si no se mide, no funciona: casos de referencia revisados por personas y un juez calibrado.
+- El coste es un requisito: el modelo adecuado para cada tarea, no el más grande.
+- Una persona aprueba lo que escribe: la IA lee y propone; los cambios pasan por confirmación humana.
+- Agentes con roles claros: uno planifica, otro implementa, otro revisa, otro prueba.
+
+## Notas
+- La demo de la portada usa documentos, normas y cifras inventados; no son mediciones de ningún sistema real.
+- El código del trabajo y de los proyectos personales no es público.
+
+## Enlaces
+- [Portfolio](https://portfolio.daaf-lab.link/)
+- [Portfolio in English](https://portfolio.daaf-lab.link/en)
+- Correo: diego.andres.afa@gmail.com
+- [LinkedIn](https://www.linkedin.com/in/diego-andres-afanador-779925373)
+- [GitHub](https://github.com/DAAF292)
