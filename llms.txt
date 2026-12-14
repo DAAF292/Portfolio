@@ -4,8 +4,8 @@
 
 ## Quién soy
 - Trabajo en AXPE desde 2025 llevando IA a producción para el sector público (Java 21, Spring Boot, Kafka, PostgreSQL, Azure AI; despliegues en Azure con Jenkins).
-- Responsable técnico de una plataforma de IA que se adapta a procesos distintos sin reescribirla; sobre ella han salido una plataforma de análisis documental y un asistente de formularios.
-- Diseñé la persistencia y la trazabilidad (incluido el coste de cada llamada a modelos) y un benchmark propio para elegir modelo en cada subtarea (extraer valores, clasificar documentos, evaluar condiciones, validar tipos de datos), con casos de referencia y un modelo frontera externo como juez; el criterio es el menor coste sin perder calidad y el máximo determinismo posible.
+- Responsable técnico de una plataforma de IA de análisis documental que se adapta a procesos distintos sin reescribirla, y de un asistente de formularios, un producto propio que funciona sobre la plataforma y propone el valor de cada campo con su fuente.
+- Diseñé la persistencia y la trazabilidad (incluido el coste de cada llamada a modelos) y un benchmark propio para elegir modelo en cada subtarea (extraer valores, clasificar documentos, comprobar reglas, validar tipos de datos), con casos de referencia y un modelo frontera externo como juez; el criterio es el menor coste sin perder calidad y el máximo determinismo posible.
 - Proyecto personal: un simulador de mundo que construye un equipo de agentes de IA; yo lo dirijo y audito, no escribo el código.
 - Formación: Técnico superior en DAW (2025); especialización (máster de FP) en IA y Big Data, hasta abril de 2027.
 - Fuera del trabajo: robótica e impresión 3D.
@@ -19,7 +19,7 @@
 - Agentes con roles claros: uno planifica, otro implementa, otro revisa, otro prueba.
 
 ## Notas
-- La demo de la portada usa documentos, normas y cifras inventados; no son mediciones de ningún sistema real.
+- La demo de la portada usa casos genéricos y cifras inventados (pipelines con pasos, validaciones y revisión humana); no son mediciones de ningún sistema real.
 - El código del trabajo y de los proyectos personales no es público.
 
 ## Enlaces

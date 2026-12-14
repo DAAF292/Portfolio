@@ -88,13 +88,14 @@ section{padding:clamp(56px,8vw,112px) 0}
 .res{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
 .ans{background:#fff;color:#0d0e12;border-radius:12px;padding:16px 18px;min-height:150px;display:flex;flex-direction:column}
 #asrc{margin-bottom:14px!important}
-.jv{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;background:var(--lime);color:#0d0e12}
-.jv span{font:12.5px "Geist Mono",monospace;color:#3b4a00}
+.jv{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;background:var(--lime);color:#0d0e12}
+.jv span{flex:none;font:12.5px "Geist Mono",monospace;color:#3b4a00}
 .jv b{font-size:17px;font-weight:600;text-align:right}
 .tsum{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font:12.5px "Geist Mono",monospace;color:#b9c3ff}
 .tsum b{margin-left:8px;color:#fff;font:600 16px Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .ans .lab{font:12.5px "Geist Mono",monospace;color:#5a606b;margin-bottom:6px}
 #atext{font-size:17px;line-height:1.5;min-height:52px}
+@media(max-width:640px){#atext{min-height:176px}}
 .cite{display:inline-block;min-width:22px;padding:0 6px;margin:0 1px;border-radius:5px;background:var(--blue);color:#fff;font:600 12px/20px "Geist Mono",monospace;text-align:center;vertical-align:1px}
 #asrc{margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:#5a606b}
 #asrc li{margin-top:2px}
@@ -282,26 +283,9 @@ section{padding:clamp(56px,8vw,112px) 0}
 i.a{background:var(--blueink)}i.t{background:var(--lime);box-shadow:inset 0 0 0 1.5px var(--ink)}i.s{box-shadow:inset 0 0 0 2px var(--soft)}i.f{border-radius:2px;transform:rotate(45deg) scale(.85);box-shadow:inset 0 0 0 2px var(--soft)}
 .cols4 li{display:flex;justify-content:space-between;align-items:center}
 .cols4{margin-top:24px}
-/* traza de la visita */
-.tp{position:fixed;right:18px;bottom:18px;z-index:40;font:12.5px "Geist Mono",monospace;color:#dfe3ea;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;pointer-events:none}
-.tp.on{opacity:1;transform:none;pointer-events:auto}
-.tpb{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 14px;border:0;border-radius:999px;background:rgba(13,14,18,.92);color:#fff;font:inherit;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.12);backdrop-filter:blur(8px)}
-.tpb .dt{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(214,255,61,.6);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 8px rgba(214,255,61,0)}100%{box-shadow:0 0 0 0 rgba(214,255,61,0)}}
-.tpb b{font-weight:500;color:#9aa1ad;font-variant-numeric:tabular-nums}
-.tpw{position:absolute;right:0;bottom:46px;width:min(330px,calc(100vw - 36px));padding:14px;border-radius:14px;background:rgba(13,14,18,.95);box-shadow:0 10px 40px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.12);display:none}
-.tp.open .tpw{display:block}
-.tph{display:flex;justify-content:space-between;color:#9aa1ad;margin-bottom:10px}
-.tpr{display:grid;grid-template-columns:7.6em minmax(0,1fr) 3.2em;gap:8px;align-items:center;width:100%;padding:3px 0;border:0;background:none;color:#9aa1ad;font:inherit;text-align:left;cursor:pointer}
-.tpr .tr{position:relative;height:8px;border-radius:3px;background:rgba(255,255,255,.06)}
-.tpr .tr i{position:absolute;top:0;bottom:0;border-radius:3px;background:#5868ff}
-.tpr .sd{text-align:right;font-variant-numeric:tabular-nums}
-.tpr.cur{color:#fff}.tpr.cur .tr i{background:var(--lime)}
-.tpr:hover{color:#fff}
-.tpf{margin:10px 0 0;color:#6f7682;font-size:11.5px;line-height:1.45;font-family:Geist,system-ui,sans-serif}
-@media(max-width:719px){.tp{display:none}}
 @media(min-width:901px){.case .meta{position:sticky;top:28px;align-self:start}}
 @media(max-width:900px){
+.bar nav{gap:4px 14px;font-size:14px}.bar>b{white-space:nowrap}
 .links{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lead,.two,.case{grid-template-columns:minmax(0,1fr)}
 .res{grid-template-columns:minmax(0,1fr)}
@@ -344,6 +328,55 @@ body{font-size:16px}
 .mets{grid-template-columns:repeat(2,minmax(0,1fr))}
 .jv b{font-size:15px}
 }
+
+/* plegado en móvil: el detalle se abre al tocar; en escritorio todo se ve */
+.fold{display:none}.mob,.msum{display:none}
+@media(max-width:640px){
+.mob{display:block;margin:2px 0 12px;padding:14px 14px 6px;border-radius:12px;background:rgba(0,0,0,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.mpg{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mpg .mono{font-size:12.5px;color:#b9c3ff}
+.pgb{display:flex;gap:6px}
+.pg{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.pg:active{background:var(--lime);color:#0d0e12;border-color:var(--lime)}
+.mq{margin:8px 0 12px;font-size:18px;line-height:1.35;color:#fff}
+.mq .mono{display:block;font-size:12px;color:var(--lime);margin-bottom:2px}
+.mq b{font-weight:600}
+.steps{list-style:none;margin:0;padding:0}
+.stp{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:0 0 12px}
+.stp:not(:last-child)::before{content:"";position:absolute;left:13.5px;top:30px;bottom:2px;width:1px;background:rgba(255,255,255,.22)}
+.stp.ok:not(:last-child)::before{background:rgba(214,255,61,.6)}
+.sb{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 13px "Geist Mono",monospace;color:#c9d0ff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);transition:background .3s,color .3s,box-shadow .3s}
+.stp.on .sb{background:var(--lime);color:#0d0e12;box-shadow:0 0 0 5px rgba(214,255,61,.2)}
+.stp.ok .sb{background:rgba(214,255,61,.16);color:var(--lime);box-shadow:inset 0 0 0 1.5px var(--lime)}
+.sh{display:flex;justify-content:space-between;gap:10px;margin:3px 0 2px;font-size:15.5px;color:#fff}
+.sh .mono{font-size:12.5px;color:#b9c3ff}
+.sx{margin:0;font-size:14px;line-height:1.45;color:#c9d0ff;opacity:.75;transition:opacity .3s}
+.stp.on .sx,.stp.ok .sx{opacity:1}
+.qs,.stage,.cap,#resP .fold,#resP .trace,#resP.open .trace,.ans .lab{display:none!important}
+.msum{display:block;margin:0 0 12px;font-size:12.5px;color:#5a606b}.msum:empty{display:none}
+
+#phd{display:none}
+.ph{margin-bottom:10px}
+.fold{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:500 13.5px "Geist Mono",monospace;cursor:pointer;opacity:.85}
+.fold::after{content:"+";font-size:17px;line-height:1;color:var(--blueink)}
+.fold[aria-expanded=true]::after{content:"−"}
+.rule{cursor:pointer}
+.rule p{display:none}.rule.open p{display:block}
+.rule h3{display:flex;justify-content:space-between;gap:12px}
+.rule h3::after{content:"+";font:400 22px/1 Geist,sans-serif;color:var(--blueink);flex:none}
+.rule.open h3::after{content:"−"}
+.rule{padding:14px 0;row-gap:0}.rule svg{width:34px;height:34px}.rule{grid-template-columns:34px minmax(0,1fr);align-items:center}
+.rule.open{align-items:start}.rule.open p{margin-top:6px}
+.meta .tagrow{display:none}
+.xl{display:none}
+.pt{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;padding-bottom:12px}
+.pt b{font-size:13px}
+#tools>div:nth-child(n+3){display:none}#tools.open>div{display:block}
+.fold-l{margin-top:18px}
+.subt ul{display:none}.subt.open ul{display:flex}
+.c-doc .fold{color:#dfe3ea;border-color:#363b47;align-self:flex-start;margin-top:4px}.c-doc .fold::after{color:var(--lime)}
+.subt .org{display:block}
+}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* animaciones de entrada y de detalle */
@@ -382,14 +415,16 @@ body{font-size:16px}
     <div class="pipe" id="pipe">
       <div class="ph"><div class="tabs" role="tablist" aria-label="Vista de la demo"><button type="button" class="tab" role="tab" data-m="prod" aria-selected="true">En producción</button><button type="button" class="tab" role="tab" data-m="eval" aria-selected="false"><span class="dk">Antes: e</span><span class="mb">E</span>legir el modelo</button></div><span class="mono" id="phd"></span></div>
       <div class="qs" id="qs" role="group" aria-label="Ejemplos"></div>
+      <div class="mob" id="mob"><div class="mpg"><span class="mono" id="pgl">ejemplo 1 de 3</span><span class="pgb"><button type="button" class="pg" data-d="-1" aria-label="Ejemplo anterior">‹</button><button type="button" class="pg" data-d="1" aria-label="Ejemplo siguiente">›</button></span></div><p class="mq"><span class="mono" id="mql">petición</span><b id="mqt"></b></p><ol class="steps" id="steps"></ol></div>
       <div class="stage" id="stage"><canvas id="cv" aria-hidden="true"></canvas></div>
-      <div class="cap" id="cap" aria-live="polite">Toca o pasa el ratón por cada pieza para ver qué decido en ella.</div>
+      <div class="cap" id="cap" aria-live="polite">Toca o pasa el ratón por cada pieza para ver qué hace.</div>
       <div class="res" id="resP">
-        <div class="ans"><div class="lab" id="qlab">petición</div><div id="atext" aria-live="polite"></div><ul id="asrc"></ul><div class="jv"><span>revisión</span><b id="m5">·</b></div></div>
+        <div class="ans"><div class="lab" id="qlab">petición</div><div id="atext" aria-live="polite"></div><ul id="asrc"></ul><p class="msum mono" id="msum"></p><div class="jv"><span>revisión</span><b id="m5">·</b></div></div>
+        <button type="button" class="fold" data-t="#resP" aria-expanded="false">ver traza, coste y modelo</button>
         <div class="trace" aria-label="Traza de la ejecución">
           <div class="trh"><span>traza</span><b id="tt">0,0 s</b></div>
           <div id="spans"></div>
-          <div class="tsum"><span>coste<b id="m3">·</b></span><span>modelo<b id="m4">·</b></span></div>
+          <div class="tsum"><span>coste<b id="m3">·</b></span><span>modelo<b id="m4">·</b></span><span>a mano<b id="m6">·</b></span></div>
         </div>
       </div>
       <div class="res ev" id="resE" hidden>
@@ -400,7 +435,7 @@ body{font-size:16px}
           <div class="jv"><span>elegido</span><b id="evw">·</b></div>
         </div>
       </div>
-      <p class="disc">Simulación con documentos, normas y casos inventados, basada en cómo trabajo. Las cifras son ilustrativas, no mediciones de ningún sistema real.</p>
+      <p class="disc">Simulación con casos genéricos e inventados: pipelines con pasos definidos, validaciones y una persona que decide al final. Las cifras, incluido el tiempo a mano, son ilustrativas, no mediciones de ningún sistema real.</p>
     </div>
   </div>
 </header>
@@ -440,22 +475,22 @@ body{font-size:16px}
 <section id="experiencia">
   <div class="wrap">
     <p class="kick" aria-hidden="true"><span class="kn">03</span><span class="kt">experiencia</span><i></i></p>
-    <h2>IA en producción para el sector público.</h2>
+    <h2>Sistemas de IA que ya están en servicio.</h2>
     <div class="case">
       <div class="meta">
         <p><b>AXPE</b></p>
         <p class="mono">marzo de 2025 · hoy</p>
         <p class="mono">prácticas y, desde junio de 2025, en plantilla</p>
-        <div class="tagrow"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">PostgreSQL</span><span class="tag">Azure AI</span><span class="tag">n8n</span><span class="tag">Jenkins</span><span class="tag">Keycloak</span></div>
+        <div class="tagrow"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">PostgreSQL</span><span class="tag">Azure AI Foundry</span><span class="tag">n8n</span><span class="tag">Jenkins</span><span class="tag">Keycloak</span></div>
       </div>
       <div class="blocks">
         <div><h3>El problema</h3><p>Llevar modelos de IA a servicios públicos reales: que respondan bien, que se puedan auditar y que su coste esté controlado.</p></div>
-        <div><h3>Mi papel</h3><p>Responsable técnico de una plataforma de IA pensada para adaptarse a procesos distintos sin reescribirla. Sobre ella han salido varios productos, que cuento más abajo.</p></div>
+        <div><h3>Mi rol</h3><p>Responsable técnico de una plataforma de IA pensada para adaptarse a procesos distintos sin reescribirla. También del asistente de formularios, un producto propio que funciona sobre ella. Los dos están más abajo.</p></div>
         <div><h3>Lo que hice</h3><ul>
           <li>La persistencia y la trazabilidad, incluido el coste de cada llamada a modelos.</li>
-          <li>Un benchmark propio para elegir modelo en cada subtarea (extraer valores, clasificar documentos, evaluar condiciones, validar tipos de datos): casos de referencia con variaciones, un modelo frontera externo como juez y, como criterio, el menor coste sin perder calidad y el máximo determinismo posible.</li>
-          <li>Un asistente técnico para rellenar formularios administrativos complejos.</li>
-          <li>Una prueba de concepto de RAG sobre normativas y legislación.</li>
+          <li>Un benchmark propio para elegir modelo en cada subtarea<span class="xl"> (extraer valores, clasificar documentos, comprobar reglas, validar tipos de datos)</span>: casos de referencia<span class="xl"> con variaciones</span>, un modelo frontera externo como juez y, como criterio, el menor coste sin perder calidad<span class="xl"> y el máximo determinismo posible</span>.</li>
+          <li>Un asistente, como producto propio, que propone cómo rellenar formularios a partir de documentación extensa.</li>
+          <li>Una prueba de concepto de RAG con respuestas que citan sus fuentes.</li>
         </ul></div>
       </div>
     </div>
@@ -476,11 +511,11 @@ body{font-size:16px}
     <h2>Lo que he construido.</h2>
     <p class="intro">Cada pieza resuelve un problema distinto. Las dos primeras funcionan en el sector público y su código es privado; el simulador es mi proyecto personal y tampoco es público. Aquí cuento qué hacen y cómo las pensé.</p>
     <div class="bento">
-      <article class="cell c-doc"><div class="tg"><span class="st prod">trabajo</span><span class="org">AXPE · en producción</span></div><h3>Plataforma de análisis documental</h3><p>Revisa la documentación que llega con cada solicitud y propone una decisión explicada. Se configura con plantillas para servir a procesos distintos sin tocar código.</p>
-        <div class="subt"><span class="org">cada subtarea, con el modelo que gana el benchmark</span><ul><li>extraer valores</li><li>clasificar documentos</li><li>evaluar condiciones</li><li>validar tipos</li></ul></div>
+      <article class="cell c-doc"><div class="tg"><span class="st prod">trabajo</span><span class="org">AXPE · en producción</span></div><h3>Plataforma de análisis documental</h3><p>Analiza documentación y propone una decisión explicada que revisa una persona. Se configura con plantillas para servir a procesos distintos sin tocar código.</p>
+        <div class="subt" id="subt"><span class="org">cada subtarea, con el modelo que gana el benchmark</span><button type="button" class="fold" data-t="#subt" aria-expanded="false">ver las subtareas</button><ul><li>extraer valores</li><li>clasificar documentos</li><li>comprobar reglas</li><li>validar tipos</li></ul></div>
         <svg viewBox="0 0 360 70" aria-hidden="true"><g fill="#1d2029" stroke="#363b47"><rect x="4" y="10" width="40" height="50" rx="5"/><rect x="14" y="4" width="40" height="50" rx="5"/></g><g fill="#363b47"><rect x="22" y="16" width="24" height="4" rx="2"/><rect x="22" y="26" width="18" height="4" rx="2"/><rect x="22" y="36" width="22" height="4" rx="2"/></g><path d="M66 32h70" stroke="#4a505c" stroke-width="2" stroke-dasharray="4 5"/><rect x="142" y="12" width="88" height="40" rx="10" fill="#2a3bff"/><text x="186" y="37" text-anchor="middle" font-family="Geist Mono,monospace" font-size="12" fill="#fff">plantilla</text><path d="M236 32h52" stroke="#4a505c" stroke-width="2" stroke-dasharray="4 5"/><circle cx="314" cy="32" r="20" fill="#d6ff3d"/><path d="M305 32l6 6 12-12" stroke="#0d0e12" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
       </article>
-      <article class="cell c-form"><div class="tg"><span class="st prod">trabajo</span><span class="org">AXPE · sector público</span></div><h3>Asistente de formularios</h3><p>Un asistente técnico que propone al usuario posibles valores para un formulario tras analizar documentación compleja o legislativa.</p>
+      <article class="cell c-form"><div class="tg"><span class="st prod">trabajo</span><span class="org">AXPE · producto propio</span></div><h3>Asistente de formularios</h3><div class="qa"><span>qué es</span><p>Lee documentación extensa y propone el valor de cada campo de un formulario, con la fuente de la que sale. Funciona sobre la plataforma, pero es un producto con entidad propia.</p></div><div class="qa"><span>qué aporta</span><p>Rellenar un formulario complejo deja de ser buscar en decenas de páginas: la persona revisa, acepta o corrige cada propuesta.</p></div>
         <svg viewBox="0 0 360 70" aria-hidden="true"><g fill="#1d2029" stroke="#363b47"><rect x="4" y="8" width="44" height="56" rx="5"/></g><g fill="#363b47"><rect x="12" y="18" width="28" height="4" rx="2"/><rect x="12" y="28" width="22" height="4" rx="2"/><rect x="12" y="38" width="26" height="4" rx="2"/><rect x="12" y="48" width="18" height="4" rx="2"/></g><path d="M62 36h60" stroke="#4a505c" stroke-width="2" stroke-dasharray="4 5"/><rect x="128" y="20" width="36" height="32" rx="8" fill="#2a3bff"/><circle cx="140" cy="36" r="2.4" fill="#fff"/><circle cx="146" cy="36" r="2.4" fill="#fff"/><circle cx="152" cy="36" r="2.4" fill="#fff"/><path d="M170 36h44" stroke="#4a505c" stroke-width="2" stroke-dasharray="4 5"/><g fill="#1d2029" stroke="#363b47"><rect x="222" y="4" width="134" height="18" rx="4"/><rect x="222" y="26" width="134" height="18" rx="4"/><rect x="222" y="48" width="134" height="18" rx="4"/></g><g fill="none" stroke="#d6ff3d" stroke-dasharray="3 3"><rect x="226" y="8" width="70" height="10" rx="3"/><rect x="226" y="30" width="92" height="10" rx="3"/></g><g fill="#d6ff3d"><rect x="230" y="11" width="56" height="4" rx="2"/><rect x="230" y="33" width="74" height="4" rx="2"/></g><rect x="230" y="55" width="40" height="4" rx="2" fill="#4a505c"/></svg>
       </article>
       <article class="cell c-sim"><div class="tg"><span class="st">personal</span><span class="org">laboratorio · privado</span></div><h3>Un simulador como laboratorio</h3>
@@ -496,14 +531,15 @@ body{font-size:16px}
 <section id="stack">
   <div class="wrap">
     <p class="kick" aria-hidden="true"><span class="kn">05</span><span class="kt">herramientas</span><i></i></p>
-    <h2>Herramientas que uso de verdad.</h2>
+    <h2>Herramientas con las que trabajo.</h2>
     <p class="leg"><span>dónde lo uso:</span><span><i class="a"></i>AXPE</span><span><i class="t"></i>RAG propio</span><span><i class="s"></i>simulador</span><span><i class="f"></i>especialización</span></p>
-    <div class="cols4">
+    <div class="cols4" id="tools">
       <div><h3>backend</h3><ul><li>Java<span class="u" title="AXPE, RAG propio" aria-label="usado en AXPE y en mi RAG propio"><i class="a"></i><i class="t"></i></span></li><li>Spring Boot<span class="u" title="AXPE, RAG propio" aria-label="usado en AXPE y en mi RAG propio"><i class="a"></i><i class="t"></i></span></li><li>Hibernate<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li><li>Kafka<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li><li>Keycloak y JWT<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li></ul></div>
       <div><h3>ia</h3><ul><li>Azure AI Foundry<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li><li>Document Intelligence<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li><li>Spring AI<span class="u" title="RAG propio" aria-label="usado en mi RAG propio"><i class="t"></i></span></li><li>RAG<span class="u" title="AXPE, RAG propio" aria-label="usado en AXPE y en mi RAG propio"><i class="a"></i><i class="t"></i></span></li><li>MCP<span class="u" title="RAG propio" aria-label="usado en mi RAG propio"><i class="t"></i></span></li><li>LLM como juez<span class="u" title="AXPE, RAG propio" aria-label="usado en AXPE y en mi RAG propio"><i class="a"></i><i class="t"></i></span></li><li>Equipos de agentes<span class="u" title="simulador" aria-label="usado en simulador"><i class="s"></i></span></li></ul></div>
       <div><h3>datos y despliegue</h3><ul><li>PostgreSQL<span class="u" title="AXPE, RAG propio" aria-label="usado en AXPE y en mi RAG propio"><i class="a"></i><i class="t"></i></span></li><li>pgvector<span class="u" title="RAG propio" aria-label="usado en mi RAG propio"><i class="t"></i></span></li><li>Docker<span class="u" title="AXPE, RAG propio" aria-label="usado en AXPE y en mi RAG propio"><i class="a"></i><i class="t"></i></span></li><li>Jenkins y Azure<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li><li>n8n<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li><li>Python<span class="u" title="simulador" aria-label="usado en simulador"><i class="s"></i></span></li><li>FastAPI<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li><li>Angular<span class="u" title="AXPE" aria-label="usado en AXPE"><i class="a"></i></span></li></ul></div>
       <div><h3>formación ia y big data</h3><ul><li>Agentes en Python<span class="u" title="especialización" aria-label="visto en la especialización"><i class="f"></i></span></li><li>Modelos predictivos<span class="u" title="especialización" aria-label="visto en la especialización"><i class="f"></i></span></li><li>Visión artificial<span class="u" title="especialización" aria-label="visto en la especialización"><i class="f"></i></span></li><li>IA en robótica<span class="u" title="especialización" aria-label="visto en la especialización"><i class="f"></i></span></li><li>Big data: Spark y Pentaho<span class="u" title="especialización" aria-label="visto en la especialización"><i class="f"></i></span></li><li>AWS y TensorFlow<span class="u" title="especialización" aria-label="visto en la especialización"><i class="f"></i></span></li></ul></div>
     </div>
+    <button type="button" class="fold fold-l" data-t="#tools" aria-expanded="false">ver todas las herramientas</button>
     <div class="now">
       <div class="nowc"><b>construyendo</b><p>Un RAG propio con Java, Spring AI y pgvector que cita sus fuentes, con su evaluación desde el primer día.</p></div>
       <div class="nowc"><b>mejorando</b><p>Inglés: nivel A2-B1, con lectura técnica fluida. El código y la documentación de mis proyectos van en inglés.</p></div>
@@ -540,25 +576,25 @@ if(!reduce)splitH1();
 
 /* demo: en producción (cómo funciona una petición) y antes (qué modelo hace cada tarea) */
 const MODES={
- prod:{head:'en producción: una petición real, de principio a fin',
-  nodes:{in:{t:'Entrada',s:'petición'},read:{t:'Lectura',s:'documentos'},rag:{t:'Búsqueda',s:'RAG'},tpl:{t:'Plantilla',s:'reglas'},model:{t:'Modelo',s:'pasarela'},hum:{t:'Persona',s:'decide'}},
-  desc:{in:'Llega una solicitud con sus documentos, o una pregunta en lenguaje natural.',
+ prod:{head:'en producción: un pipeline de principio a fin',
+  nodes:{in:{t:'Entrada',s:'petición'},read:{t:'Lectura',s:'documentos'},rag:{t:'Búsqueda',s:'RAG'},tpl:{t:'Reglas',s:'validación'},model:{t:'Modelo',s:'pasarela'},hum:{t:'Persona',s:'decide'}},
+  desc:{in:'Llega un documento, un correo o una pregunta en lenguaje natural.',
    read:'Se extrae texto, tablas y campos de cada documento antes de que ningún modelo opine.',
-   rag:'Recupera normativa o documentación propia y la cita. Sin fuente, no hay respuesta.',
-   tpl:'Las reglas de cada proceso viven en una plantilla de configuración: un proceso nuevo no exige reescribir el sistema.',
-   model:'La pasarela usa el modelo que ganó la evaluación para esa tarea y anota el tiempo y el coste de cada llamada.',
+   rag:'Recupera documentación propia y la cita. Sin fuente, no hay respuesta.',
+   tpl:'Validaciones deterministas en cada paso: formatos, sumas, campos obligatorios. Lo que no las pasa no llega al modelo.',
+   model:'La pasarela usa el modelo que ganó la evaluación para esa tarea, valida su salida contra un esquema y anota tiempo y coste.',
    hum:'La IA propone y una persona revisa y decide. Todo queda trazado.'},
   L:{h:{in:[.06,.5],read:[.26,.5],rag:[.48,.2],tpl:[.48,.8],model:[.70,.5],hum:[.92,.5]},v:{in:[.5,.06],read:[.5,.25],rag:[.2,.46],tpl:[.8,.46],model:[.5,.68],hum:[.5,.9]}},
   col:['rag','tpl'],
   edges:[['in','read'],['in','rag'],['read','rag'],['read','tpl'],['rag','model'],['tpl','model'],['model','hum']],
   prev:{read:['in'],rag:['read','in'],tpl:['read'],model:['rag','tpl'],hum:['model']},
   sc:[
-   {q:'¿Viene completa esta solicitud?',a:'No. Faltan 2 de los 6 documentos exigidos: la acreditación de la representación y un certificado en vigor, porque el aportado caducó en marzo [1]. Ambos los pide el requisito 4 [2]. Propuesta: pedir que se subsane.',src:['Lectura: 6 documentos del expediente de ejemplo','Plantilla: requisitos del procedimiento (inventado)'],
-    sp:[['lectura · documentos','read',0,.9],['plantilla · requisitos','tpl',.9,.3],['modelo · compara','model',1.2,1.0],['persona · revisa','hum',2.2,1.1,1]],cost:'0,0034 €',mod:'mediano',st:'propuesta lista para que decida una persona'},
-   {q:'Propón los valores de este formulario',a:'Propongo 9 de los 12 campos, cada uno con el documento del que sale [1] y la instrucción que lo regula [2]. Los otros 3 quedan en blanco: no hay datos suficientes para proponerlos.',src:['Lectura: documentos aportados por el solicitante (inventados)','Búsqueda: instrucciones del formulario'],
-    sp:[['lectura · documentos','read',0,.8],['búsqueda · instrucciones','rag',.8,.5],['modelo · extrae','model',1.3,.9],['persona · revisa','hum',2.2,1.1,1]],cost:'0,0015 €',mod:'pequeño',st:'la persona acepta 9 campos y completa 3'},
-   {q:'¿Qué plazo hay para presentar una alegación?',a:'Diez días hábiles, contados desde el día siguiente a la notificación [1]. Si el último día es inhábil, el plazo pasa al primer día hábil siguiente [2].',src:['Búsqueda: reglamento de ejemplo, artículo 7','Búsqueda: reglamento de ejemplo, cómputo de plazos'],
-    sp:[['búsqueda · normativa','rag',0,.8],['modelo · redacta','model',.8,.9]],cost:'0,0041 €',mod:'grande',st:'respuesta con 2 citas comprobables'}
+   {q:'Revisa esta factura de proveedor',a:'No cuadra con el pedido: la línea 3 cobra 48 unidades y el pedido aprobado es de 40 [1]. El IVA, el NIF y el total sí son correctos [2]. Propuesta: aprobar 40 unidades y pedir una factura rectificativa por la diferencia.',src:['Lectura: factura y pedido de compra (inventados)','Reglas: importes, impuestos y datos fiscales'],
+    sp:[['lectura · factura','read',0,.8],['reglas · valida','tpl',.8,.4],['modelo · concilia','model',1.2,1.0],['persona · aprueba','hum',2.2,1.1,1]],md:['Extrae proveedor, líneas, impuestos y total de la factura y del pedido.','Comprueba sumas, impuestos y datos fiscales sin usar IA.','Concilia factura y pedido línea a línea y explica la diferencia.','Aprueba el pago o lo devuelve. La IA no paga nada sola.'],cost:'0,0034 €',mod:'mediano',man:'~15 min',st:'propuesta lista para que apruebe una persona'},
+   {q:'Clasifica y responde este correo de soporte',a:'Categoría: facturación. Prioridad: media. El cliente quiere cambiar su método de pago [1]. Borrador de respuesta con los 3 pasos del procedimiento [2], listo para que lo revise el equipo.',src:['Lectura: correo del cliente (inventado)','Búsqueda: base de conocimiento de soporte'],
+    sp:[['lectura · correo','read',0,.5],['búsqueda · procedimientos','rag',.5,.6],['modelo · clasifica','model',1.1,.9],['persona · revisa','hum',2.0,1.0,1]],md:['Extrae el asunto, el cliente y qué pide.','Busca el procedimiento que aplica en la base de conocimiento.','Asigna categoría y prioridad, valida la salida contra un esquema y redacta un borrador.','Revisa el borrador y lo envía o lo corrige.'],cost:'0,0015 €',mod:'pequeño',man:'~8 min',st:'borrador listo para enviar tras revisión'},
+   {q:'¿Cuántos días de vacaciones puedo pasar al año siguiente?',a:'Hasta 5 días, que hay que disfrutar antes del 31 de marzo [1]. Si no se usan en ese plazo se pierden, salvo que haya una baja médica durante ese periodo [2].',src:['Búsqueda: manual interno de ejemplo, apartado 4.2','Búsqueda: manual interno de ejemplo, excepciones'],
+    sp:[['búsqueda · manual interno','rag',0,.8],['modelo · redacta','model',.8,.9]],md:['Recupera los apartados del manual que aplican.','Redacta la respuesta citando cada fuente. Sin fuente, no responde.'],cost:'0,0041 €',mod:'grande',man:'~10 min',st:'respuesta con 2 citas comprobables'}
   ]},
  eval:{head:'antes de producción: qué modelo hace mejor cada tarea',
   nodes:{gold:{t:'Casos',s:'referencia'},m1:{t:'Grande',s:'candidato'},m2:{t:'Mediano',s:'candidato'},m3:{t:'Pequeño',s:'candidato'},judge:{t:'Juez',s:'calibrado'}},
@@ -569,27 +605,38 @@ const MODES={
   col:['m1','m2','m3'],
   edges:[['gold','m1'],['gold','m2'],['gold','m3'],['m1','judge'],['m2','judge'],['m3','judge']],
   sc:[
-   {q:'Comprobar documentación',n:40,r:[['grande',96,'0,0090 €','4,1 s'],['mediano',94,'0,0034 €','2,2 s'],['pequeño',81,'0,0008 €','1,1 s']],w:1,why:'mediano: 94 % a un tercio del coste del grande'},
-   {q:'Proponer campos',n:60,r:[['grande',97,'0,0062 €','3,8 s'],['mediano',96,'0,0024 €','2,0 s'],['pequeño',95,'0,0015 €','1,2 s']],w:2,why:'pequeño: pasa el mínimo con el menor coste'},
-   {q:'Responder sobre normativa',n:50,r:[['grande',93,'0,0041 €','3,2 s'],['mediano',84,'0,0012 €','1,9 s'],['pequeño',71,'0,0005 €','1,0 s']],w:0,why:'grande: es el único que pasa el mínimo'}
+   {q:'Conciliar facturas',n:40,r:[['grande',96,'0,0090 €','4,1 s'],['mediano',94,'0,0034 €','2,2 s'],['pequeño',81,'0,0008 €','1,1 s']],w:1,why:'mediano: 94 % a un tercio del coste del grande'},
+   {q:'Clasificar correos',n:60,r:[['grande',97,'0,0062 €','3,8 s'],['mediano',96,'0,0024 €','2,0 s'],['pequeño',95,'0,0015 €','1,2 s']],w:2,why:'pequeño: pasa el mínimo con el menor coste'},
+   {q:'Responder sobre políticas internas',n:50,r:[['grande',93,'0,0041 €','3,2 s'],['mediano',84,'0,0012 €','1,9 s'],['pequeño',71,'0,0005 €','1,0 s']],w:0,why:'grande: es el único que pasa el mínimo'}
   ]}
 };
 const MIN=90,SPEED=1.5,ET=4.2;
+const EVS=[['Casos de referencia',n=>`${n} casos con su respuesta correcta y variaciones del flujo.`,0,1.2],['Tres modelos candidatos',()=>'Grande, mediano y pequeño resuelven los mismos casos. Se anotan coste y tiempo.',1.2,1.4],['Juez externo',()=>`Un modelo frontera puntúa cada respuesta. Gana el más barato que llega al ${MIN} %.`,2.6,1.6]];
+const stepsEl=$('#steps'),mob=matchMedia('(max-width:640px)');
+function steps(){const s=R.s;let rows;
+  if(R.m==='prod'){$('#mql').textContent='petición';$('#mqt').textContent='«'+s.q+'»';rows=s.sp.map((x,i)=>[MODES.prod.nodes[x[1]].t,s.md[i],fmt(x[3])+' s'])}
+  else{$('#mql').textContent='tarea';$('#mqt').textContent=s.q;rows=EVS.map(x=>[x[0],x[1](s.n),''])}
+  $('#pgl').textContent=`ejemplo ${R.i+1} de ${MODES[R.m].sc.length}`;
+  stepsEl.innerHTML=rows.map((r,i)=>`<li class="stp"><span class="sb">${i+1}</span><div><p class="sh"><b>${esc(r[0])}</b><span class="mono">${esc(r[2])}</span></p><p class="sx">${esc(r[1])}</p></div></li>`).join('')}
+function stepState(e){const li=stepsEl.children,W=R.m==='prod'?R.s.sp.map(x=>[x[2],x[3]]):EVS.map(x=>[x[2],x[3]]);W.forEach((w,i)=>{if(!li[i])return;const p=(e-w[0])/w[1];li[i].classList.toggle('on',p>=0&&p<1);li[i].classList.toggle('ok',p>=1);
+  if(R.m==='eval'&&i){const n=R.s.n,c=li[i].querySelector('.sh .mono');c.textContent=p<0?'':`${Math.round(cl(p)*n)}/${n}`}})}
+if(!reduce&&'IntersectionObserver' in window)new IntersectionObserver(es=>{if(es[0].isIntersecting&&mob.matches&&R&&R.m==='eval'&&R.done)start('eval',R.i)},{threshold:.6}).observe($('#resE'));
+document.querySelectorAll('.pg').forEach(b=>b.addEventListener('click',()=>{auto=false;const n=MODES[mode].sc.length;start(mode,((R?R.i:0)+ +b.dataset.d+n)%n)}));
 MODES.prod.sc.forEach(s=>s.T=Math.max(...s.sp.map(x=>x[2]+x[3])));
 const ORDER=[['prod',0],['prod',1],['prod',2],['eval',0],['eval',1],['eval',2]];
 let mode='prod',auto=true;
 const qs=$('#qs'),tabs=document.querySelectorAll('.tab');
 function chips(){const M=MODES[mode];qs.innerHTML=M.sc.map((x,i)=>`<button type="button" class="q" data-q="${i}" aria-pressed="false">${esc(x.q)}</button>`).join('');$('#phd').textContent=M.head;
   tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.m===mode)));$('#resP').hidden=mode!=='prod';$('#resE').hidden=mode!=='eval';
-  Object.entries(labs).forEach(([m,o])=>Object.values(o).forEach(b=>b.hidden=m!==mode));$('#cap').textContent='Toca o pasa el ratón por cada pieza para ver qué decido en ella.'}
+  Object.entries(labs).forEach(([m,o])=>Object.values(o).forEach(b=>b.hidden=m!==mode));$('#cap').textContent='Toca o pasa el ratón por cada pieza para ver qué hace.';$('#cap').classList.remove('on')}
 qs.addEventListener('click',e=>{const b=e.target.closest('.q');if(!b)return;auto=false;start(mode,+b.dataset.q)});
-tabs.forEach(t=>t.addEventListener('click',()=>{auto=false;if(t.dataset.m!==mode)start(t.dataset.m,0)}));
+tabs.forEach(t=>t.addEventListener('click',()=>{auto=mob.matches;if(t.dataset.m!==mode)start(t.dataset.m,0)}));
 
 const stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,vert=false,P={},hov=null;
 const labs={prod:{},eval:{}};
 Object.entries(MODES).forEach(([m,M])=>Object.entries(M.nodes).forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.className='stg';b.innerHTML=`${esc(n.t)}<small>${esc(n.s)}</small>`;b.setAttribute('aria-label',`${n.t}: ${M.desc[k]}`);
-  const show=()=>{$('#cap').innerHTML=`<b>${esc(n.t)}.</b> ${esc(M.desc[k])}`;Object.values(labs[m]).forEach(l=>l.classList.toggle('on',l===b));hov=k};
+  const show=()=>{$('#cap').innerHTML=`<b>${esc(n.t)}.</b> ${esc(M.desc[k])}`;$('#cap').classList.add('on');Object.values(labs[m]).forEach(l=>l.classList.toggle('on',l===b));hov=k};
   b.addEventListener('mouseenter',show);b.addEventListener('focus',show);b.addEventListener('click',show);b.addEventListener('mouseleave',()=>{hov=null});stage.append(b);labs[m][k]=b}));
 function layout(){
   W=stage.clientWidth;H=stage.clientHeight;const d=Math.min(devicePixelRatio||1,2);
@@ -611,10 +658,10 @@ let R=null,nextAt=0;
 function start(m,i){
   if(m!==mode){mode=m;chips();layout()}else if(!qs.children.length)chips();
   const s=MODES[m].sc[i];R={m,i,s,t0:performance.now(),typed:false,done:false};
-  qs.querySelectorAll('.q').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.q===i)));
+  qs.querySelectorAll('.q').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.q===i)));steps();$('#msum').textContent='';
   if(m==='prod'){$('#qlab').textContent=s.q;$('#atext').textContent='';$('#asrc').innerHTML='';
     $('#spans').innerHTML=s.sp.map(x=>`<div class="sp${x[4]?' human':''}"><span class="sn">${esc(x[0])}</span><span class="tr"><i style="left:${x[2]/s.T*100}%"></i></span><span class="sd">${fmt(x[3])} s</span></div>`).join('');
-    ['m3','m4','m5'].forEach(k=>$('#'+k).textContent='·')}
+    ['m3','m4','m5','m6'].forEach(k=>$('#'+k).textContent='·')}
   else{$('#evh').textContent=`${s.n} casos de referencia · mínimo exigido ${MIN} %`;$('#evw').textContent='·';
     $('#evrows').innerHTML=s.r.map((x,j)=>`<div class="evr" data-j="${j}"><span class="en">${esc(x[0])}</span><span class="eb"><i></i><u style="left:${(MIN-60)/40*100}%"></u></span><span class="eq">·</span><span class="ec">${esc(x[2])}</span><span class="el">${esc(x[3])}</span></div>`).join('')}
   if(reduce){R.typed=true;R.done=true;if(m==='prod')answer(true);finish();draw(performance.now())}
@@ -623,7 +670,7 @@ function cites(s){return esc(s).replace(/\[(\d)\]/g,'<span class="cite">$1</span
 function answer(now){const s=R.s,el=$('#atext');const fin=()=>{el.innerHTML=cites(s.a);$('#asrc').innerHTML=s.src.map((x,i)=>`<li>[${i+1}] ${esc(x)}</li>`).join('')};if(now){fin();return}
   let k=0;const id=R;const tick=()=>{if(R!==id)return;k+=2;el.textContent=s.a.slice(0,k);if(k<s.a.length)setTimeout(tick,15);else fin()};tick()}
 function finish(){const s=R.s;
-  if(R.m==='prod'){$('#m3').textContent=s.cost;$('#m4').textContent=s.mod;$('#m5').textContent=s.st;$('#tt').textContent=fmt(s.T)+' s'}
+  if(R.m==='prod'){$('#msum').textContent=`${fmt(s.T)} s · ${s.cost} · modelo ${s.mod} · a\u00a0mano\u00a0${s.man}`;$('#m6').textContent=s.man;$('#m3').textContent=s.cost;$('#m4').textContent=s.mod;$('#m5').textContent=s.st;$('#tt').textContent=fmt(s.T)+' s'}
   else{document.querySelectorAll('#evrows .evr').forEach((r,j)=>{r.classList.toggle('win',j===s.w);r.classList.toggle('fail',s.r[j][1]<MIN);r.querySelector('i').style.width=((s.r[j][1]-60)/40*100)+'%';r.querySelector('.eq').textContent=s.r[j][1]+' %'});$('#evw').textContent=s.why}}
 
 function icon(k,p,on){
@@ -660,11 +707,11 @@ function draw(t){
     Object.keys(M.nodes).forEach(k=>node(k,P[k],act[k]||0,t));
     if(gate&&!reduce){const p=P.hum,g=(t*.002)%1;ctx.strokeStyle=`rgba(255,255,255,${.7-.7*g})`;ctx.lineWidth=2;ctx.setLineDash([3,4]);ctx.beginPath();ctx.arc(p.x,p.y,p.r+8+g*6,0,7);ctx.stroke();ctx.setLineDash([])}
     const rows=$('#spans').children;s.sp.forEach((x,i)=>{const p=cl((e-x[2])/x[3]),r=rows[i];if(!r)return;r.querySelector('i').style.width=(p*x[3]/s.T*100)+'%';r.classList.toggle('on',p>0&&p<1)});
-    if(!R.done)$('#tt').textContent=fmt(Math.min(Math.max(e,0),s.T))+' s';
+    if(!R.done)$('#tt').textContent=fmt(Math.min(Math.max(e,0),s.T))+' s';stepState(e);
     const mx=s.sp.find(x=>x[1]==='model');if(e>mx[2]+mx[3]*.4&&!R.typed){R.typed=true;answer(false)}
-    if(e>s.T&&!R.done){R.done=true;finish();nextAt=t+(auto?5000:1e12)}
+    if(e>s.T&&!R.done){R.done=true;finish();nextAt=t+(auto?(mob.matches?9000:5000):1e12)}
   }else{
-    const e=reduce?99:(t-R.t0)/1000,ms=['m1','m2','m3'],win=ms[s.w],done=e>=ET;
+    const e=reduce?99:(t-R.t0)/1000,ms=['m1','m2','m3'],win=ms[s.w],done=e>=ET;stepState(e);
     ms.forEach(m=>act[m]=e<ET&&e>.2?1:.35);act.gold=e<1.6?1:.35;act.judge=e>1.3&&e<ET?1:.35;
     if(done){act[win]=1}
     ctx.lineWidth=1.4;M.edges.forEach(([a,b])=>{const used=!done||a===win||b===win;ctx.setLineDash(used?[]:[4,7]);ctx.lineDashOffset=reduce?0:-t*.02;ctx.strokeStyle=used?'rgba(214,255,61,.5)':'rgba(255,255,255,.18)';edge(P[a],P[b])});ctx.setLineDash([]);
@@ -672,12 +719,12 @@ function draw(t){
     Object.keys(M.nodes).forEach(k=>node(k,P[k],act[k]||0,t));
     if(done){const p=P[win];ctx.strokeStyle=LIME;ctx.lineWidth=3;ctx.beginPath();ctx.arc(p.x,p.y,p.r+7,0,7);ctx.stroke()}
     const f=cl((e-1.6)/(ET-1.6-.2));document.querySelectorAll('#evrows .evr').forEach((r,j)=>{const q=s.r[j][1];if(!R.done){r.querySelector('i').style.width=(f*(q-60)/40*100)+'%';r.querySelector('.eq').textContent=f>0?Math.round(60+f*(q-60))+' %':'·'}});
-    if(done&&!R.done){R.done=true;finish();nextAt=t+(auto?6000:1e12)}
+    if(done&&!R.done){R.done=true;finish();nextAt=t+(auto?(mob.matches?9000:6000):1e12)}
   }
 }
 let vis=true,raf=0;
-new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!reduce&&!raf)raf=requestAnimationFrame(loop)}).observe(stage);
-function loop(t){raf=0;if(!vis||document.hidden)return;draw(t);if(R&&R.done&&auto&&t>nextAt){const k=ORDER.findIndex(o=>o[0]===R.m&&o[1]===R.i),n=ORDER[(k+1)%ORDER.length];start(n[0],n[1])}raf=requestAnimationFrame(loop)}
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!reduce&&!raf)raf=requestAnimationFrame(loop)}).observe($('#pipe'));
+function loop(t){raf=0;if(!vis||document.hidden)return;draw(t);if(R&&R.done&&auto&&t>nextAt){if(mob.matches){start(R.m,(R.i+1)%MODES[R.m].sc.length)}else{const k=ORDER.findIndex(o=>o[0]===R.m&&o[1]===R.i),n=ORDER[(k+1)%ORDER.length];start(n[0],n[1])}}raf=requestAnimationFrame(loop)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&!reduce&&!raf)raf=requestAnimationFrame(loop)});
 chips();layout();start('prod',0);
 if(reduce)draw(performance.now());else raf=requestAnimationFrame(loop);
@@ -691,7 +738,7 @@ if(!reduce&&'IntersectionObserver' in window){
   const eh=$('.end h2');eh.innerHTML=eh.textContent.trim().split(/\s+/).map(w=>`<span class="w"><span>${esc(w)}</span></span>`).join(' ');
   const rio2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rio2.unobserve(x.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.rv,.line,.end h2,.kick').forEach(el=>rio2.observe(el));
-}else{document.querySelectorAll('animateMotion').forEach(a=>a.remove())}
+}else{document.querySelectorAll('animateMotion,.trav').forEach(a=>a.remove())}
 /* iconos de las reglas: se animan al entrar en pantalla y al pasar el ratón */
 const rio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('play');rio.unobserve(x.target)}}),{threshold:.4});
 document.querySelectorAll('.rule').forEach(r=>{rio.observe(r);r.addEventListener('mouseenter',()=>{r.classList.remove('play');void r.offsetWidth;r.classList.add('play')})});
@@ -699,26 +746,16 @@ document.querySelectorAll('.rule').forEach(r=>{rio.observe(r);r.addEventListener
 /* tarjetas de proyectos: luz que sigue al cursor */
 document.querySelectorAll('.cell').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 
-/* traza de esta visita: cada sección es un span; el tiempo se mide en el navegador y no se envía */
-(()=>{
-  const S=[['top','portada'],['que-hago','qué hago'],['como','cómo trabajo'],['experiencia','experiencia'],['proyectos','proyectos'],['stack','herramientas'],['contacto','contacto']].map(([id,n])=>({id,n,el:document.getElementById(id),t:0})).filter(x=>x.el);
-  const tp=document.createElement('aside');tp.className='tp';tp.setAttribute('aria-label','Traza de esta visita');
-  tp.innerHTML=`<div class="tpw" id="tpw"><div class="tph"><span>traza de esta visita</span><span>${S.length} spans</span></div>${S.map((x,i)=>`<button type="button" class="tpr" data-i="${i}"><span>${esc(x.n)}</span><span class="tr"><i></i></span><span class="sd">0 s</span></button>`).join('')}<p class="tpf">Cada sección es un span: su barra marca dónde está en la página y el tiempo es el que llevas en ella. Se mide en tu navegador y no se envía a ningún sitio.</p></div><button type="button" class="tpb" aria-expanded="false" aria-controls="tpw"><span class="dt"></span><span class="tpn">portada</span><b class="tpt">00:00</b></button>`;
-  document.body.append(tp);
-  const rows=[...tp.querySelectorAll('.tpr')],btn=tp.querySelector('.tpb'),nm=tp.querySelector('.tpn'),tt=tp.querySelector('.tpt');
-  let cur=0,total=0;const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
-  const geo=()=>{const H=document.documentElement.scrollHeight;S.forEach((x,i)=>{const r=x.el.getBoundingClientRect(),top=r.top+scrollY;const b=rows[i].querySelector('i');b.style.left=(top/H*100)+'%';b.style.width=Math.max(2,r.height/H*100)+'%'})};
-  const pick=()=>{const y=innerHeight*.45;let k=0;S.forEach((x,i)=>{if(x.el.getBoundingClientRect().top<=y)k=i});if(k!==cur){cur=k}nm.textContent=S[cur].n;rows.forEach((r,i)=>r.classList.toggle('cur',i===cur));tp.classList.toggle('on',scrollY>innerHeight*.5)};
-  const paint=()=>{tt.textContent=fmt(total);rows.forEach((r,i)=>r.querySelector('.sd').textContent=S[i].t+' s')};
-  setInterval(()=>{if(document.hidden)return;total++;S[cur].t++;paint()},1000);
-  addEventListener('scroll',pick,{passive:true});addEventListener('resize',()=>{geo();pick()});new ResizeObserver(geo).observe(document.body);
-  const set=o=>{tp.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o))};
-  btn.addEventListener('click',()=>set(!tp.classList.contains('open')));
-  tp.addEventListener('mouseenter',()=>matchMedia('(hover:hover)').matches&&set(true));tp.addEventListener('mouseleave',()=>matchMedia('(hover:hover)').matches&&set(false));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
-  rows.forEach((r,i)=>r.addEventListener('click',()=>{S[i].el.scrollIntoView({behavior:reduce?'auto':'smooth'});set(false)}));
-  geo();pick();paint();
-})();
+
+/* año del pie, siempre al día */
+{const f=document.querySelector('.foot span');if(f)f.textContent=f.textContent.replace(/\d{4}$/,new Date().getFullYear())}
+/* plegado en móvil */
+document.querySelectorAll('.fold').forEach(b=>b.addEventListener('click',()=>{const t=$(b.dataset.t),o=!t.classList.contains('open');t.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}));
+const mq=matchMedia('(max-width:640px)');
+document.querySelectorAll('.rule').forEach(r=>{const h=r.querySelector('h3');const tg=()=>{if(!mq.matches)return;const o=!r.classList.contains('open');r.classList.toggle('open',o);h.setAttribute('aria-expanded',String(o))};
+  const sync=()=>{if(mq.matches){h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded',String(r.classList.contains('open')))}else{h.removeAttribute('role');h.removeAttribute('tabindex');h.removeAttribute('aria-expanded')}};sync();mq.addEventListener('change',sync);
+  r.addEventListener('click',tg);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})});
+
 
 
 
